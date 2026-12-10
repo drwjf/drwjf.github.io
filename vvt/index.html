@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>index</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<style>
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.vv-hero {
+    text-align: center;
+    padding: 32px 16px 24px;
+    margin: 0 0 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #eef4ff 0%, #f7f3ff 100%);
+}
+.vv-hero img.vv-icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.vv-hero h1 {
+    margin: 16px 0 4px;
+    border: none;
+    font-size: 2.2em;
+}
+.vv-tagline {
+    margin: 0 auto 20px;
+    max-width: 560px;
+    font-size: 1.1em;
+    color: #57606a;
+}
+.vv-badges a {
+    display: inline-block;
+    margin: 6px 8px;
+}
+.vv-badges img {
+    height: 48px;
+    width: auto;
+}
+.vv-award {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fff4d6;
+    color: #7a5600;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.vv-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 16px 0 28px;
+}
+.vv-card {
+    display: block;
+    padding: 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 14px;
+    color: inherit;
+}
+.vv-card:hover {
+    border-color: #0969da;
+    text-decoration: none;
+}
+.vv-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #0969da;
+}
+.vv-card span {
+    color: #57606a;
+    font-size: 0.92em;
+}
+
+.vv-release {
+    padding: 4px 18px 8px;
+    margin: 0 0 18px;
+    border-left: 4px solid #0969da;
+    background: #f6f8fa;
+    border-radius: 0 12px 12px 0;
+}
+.vv-release h3 {
+    margin-top: 14px;
+}
+
+.vv-footer {
+    text-align: center;
+    color: #57606a;
+    font-size: 0.92em;
+}
+</style>
+
+<div class="vv-hero">
+  <img class="vv-icon" src="../assets/png/vvt.png" alt="VoiceVista app icon">
+  <h1>VoiceVista</h1>
+  <p class="vv-tagline">Soundscape Resurrection: 3D audio navigation for blind and low-vision people, on iPhone, Apple Watch and Android.</p>
+  <div class="vv-badges">
+    <a href="https://itunes.apple.com/app/id6450388413"><img src="../assets/svg/appstore.svg" alt="Download VoiceVista on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.vvt"><img src="../assets/svg/googleplay.svg" alt="Get VoiceVista on Google Play"></a>
+  </div>
+  <a class="vv-award" href="https://www.applevis.com/blog/announcing-winners-2024-applevis-golden-apples-david-goodwin-award">🏆 AppleVis Golden Apples Award Winner</a>
+</div>
+
+<h2 id="get-started">Get Started</h2>
+<div class="vv-cards">
+  <a class="vv-card" href="https://www.youtube.com/watch?v=YJY_y35T5Lg&amp;list=PLP6pg0TaAXFgWR9WNLkcDnq-YBWwV3pAf"><strong>Podcast on YouTube</strong><span>Learn VoiceVista step by step.</span></a>
+  <a class="vv-card" href="transcripts/"><strong>Podcast Transcripts</strong><span>Read every episode as text.</span></a>
+  <a class="vv-card" href="CUSTOMIZING_VOICEVISTA_WITH_VOICEOVER.html"><strong>Customize VoiceVista</strong><span>Make the app fit your needs.</span></a>
+  <a class="vv-card" href="faq.html"><strong>FAQ</strong><span>Answers to common questions.</span></a>
+</div>
+
+<hr />
+<h2 id="about-voicevista">About VoiceVista</h2>
+<p><strong>VoiceVista</strong> (full title: <strong>VoiceVista -
+Soundscape Resurrection</strong>) is a <strong>specialized audio
+navigation app</strong> designed primarily for <strong>blind and
+low-vision users</strong>. It is a spiritual successor of Microsoft’s
+discontinued <strong>Soundscape</strong> project, and it uses innovative
+3D audio to enhance environmental awareness and independent
+mobility.</p>
+<h3 id="core-features">Core Features</h3>
+<ul>
+<li>🎧 Uses <strong>3D spatial (positional) audio</strong> and precise
+GPS to create an immersive soundscape of your surroundings.</li>
+<li>📍 Announces nearby landmarks, streets, intersections, and points of
+interest with directional audio cues: sounds appear to come from the
+actual direction of the object.</li>
+<li>🧭 Create and follow custom routes with <strong>breadcrumb
+mode</strong>.</li>
+<li>🔔 Place <strong>audio beacons</strong> that guide you with
+increasing volume as you approach destinations.</li>
+<li>🗺️ Helps users build mental maps, explore independently, and
+navigate with greater confidence in both familiar and unfamiliar
+environments.</li>
+</ul>
+<h3 id="key-details">Key Details</h3>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Category</strong></td>
+<td style="text-align: left;">Navigation, age rating
+<strong>4+</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Price</strong></td>
+<td style="text-align: left;"><strong>Free</strong>, with in-app
+purchases and sponsorship options for development support</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>iOS</strong></td>
+<td style="text-align: left;">Requires iOS 15.0+ on iPhone, with Apple
+Watch support; app size <strong>~123.5 MB</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Android</strong></td>
+<td style="text-align: left;"><a
+href="https://play.google.com/store/apps/details?id=com.wjf.vvt">Available
+on Google Play</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Languages</strong></td>
+<td style="text-align: left;"><strong>Many languages</strong>,
+contributed by <a
+href="https://github.com/drwjf/VoiceVista#contributors">friends around
+the world</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Privacy</strong></td>
+<td style="text-align: left;">The app does not collect user data</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Accessibility</strong></td>
+<td style="text-align: left;">Full VoiceOver support</td>
+</tr>
+</tbody>
+</table>
+<p>💖 <a href="https://github.com/sponsors/drwjf"
+title="Sponsor drwjf">Sponsor Jianfeng Wu to support VoiceVista's
+development and upkeep</a></p>
+<hr />
+<h2 id="community">Community</h2>
+<h3 id="join-the-discussion">Join the Discussion</h3>
+<ul>
+<li><a href="https://discord.com/invite/AbQDHqTCV6">Discord
+Group</a></li>
+<li><a href="https://groups.google.com/g/voicevista">Google
+Groups</a></li>
+<li><a
+href="https://www.applevis.com/apps/ios/navigation/voicevista">AppleVis</a></li>
+</ul>
+<h3 id="users-experience">Users' Experience</h3>
+<ul>
+<li><a
+href="https://www.reddit.com/r/Blind/comments/1ghlo04/my_favorite_new_voicevista_app_features/">My
+Favorite New VoiceVista app features @ Reddit</a></li>
+<li><a
+href="https://www.reddit.com/r/Blind/comments/1g0hwki/voicevista/">VoiceVista
+@ Reddit</a></li>
+<li><a href="https://www.applevis.com/comment/156131#comment-156131">My
+wonderful experience @ AppleVis</a></li>
+</ul>
+<h3 id="media-and-articles">Media and Articles</h3>
+<ul>
+<li><a href="podcasts.html">Audios @ Apple Podcasts</a></li>
+<li><a href="youtubes.html">Videos @ YouTube</a></li>
+<li><a
+href="https://www.perkins.org/resource/microsoft-soundscape-app-being-discontinued/">Microsoft
+Soundscape app: being discontinued or new life? @ Perkins</a></li>
+<li><a
+href="https://aphconnectcenter.org/familyconnect/ideas-for-home-community/helpful-products/soundscape-for-leisure-activities/">VoiceVista
+for Leisure Activities @ Connectcenter</a></li>
+<li><a
+href="https://www.guidedogs.org.uk/getting-support/information-and-advice/how-can-technology-help-me/apps/soundscape/">Soundscape
+apps @ Guidedogs</a></li>
+<li><a
+href="https://www.exceptionaleducators.us/blog/Testing-Top-Rated-GPS-Apps-as-an-Orientation-and-Mobility-Specialist-Part-2">Testing
+Top Rated GPS Apps as an O&amp;M Specialist, Part 2 @ Exceptional
+Educators</a></li>
+</ul>
+<h3 id="interviews">Interviews</h3>
+<ul>
+<li><a
+href="https://podcasts.apple.com/us/podcast/all-abilities-network-podcast/id1721383954?i=1000655265788">All
+Abilities Network Podcast</a></li>
+<li><a
+href="https://podcasts.apple.com/us/podcast/applevis-extra-95-an-interview-with-jianfeng-wu/id478403062?i=1000623944603">AppleVis
+Extra #95</a></li>
+<li><a href="https://www.youtube.com/watch?v=btJX-8hsv-M">The Two Blind
+Mice Show</a></li>
+</ul>
+<hr />
+<h2 id="developer-blog">Developer Blog</h2>
+<div class="vv-release" markdown="1">
+
+<h3 id="phase-8-voicevista-for-android">Phase 8: VoiceVista for
+Android</h3>
+<p><em>Dec 10, 2026</em></p>
+<ul>
+<li>First Android Release:
+<ul>
+<li>VoiceVista is now available for Android. <a
+href="https://play.google.com/store/apps/details?id=com.wjf.vvt">Get it
+on Google Play</a>.</li>
+<li>Version 2.3.7, the same version as the iOS app; future Android
+updates follow each iOS release.</li>
+<li>Requires Android 8.0 or later.</li>
+</ul></li>
+<li>Same Experience as on iPhone:
+<ul>
+<li>Spoken callouts, audio beacons, routes and markers, built on the
+same core as the iOS app.</li>
+<li>Works with TalkBack.</li>
+<li>Available in the same 66 languages as the iOS app.</li>
+</ul></li>
+<li>Built for Android:
+<ul>
+<li>Beacons, route guidance, monitoring, breadcrumb recording and GPX
+simulation keep running in the background, shown by a notification.</li>
+<li>Markers, routes, and settings are included in your Google Account
+backup.</li>
+<li>Shared marker links open directly in the app.</li>
+</ul></li>
+</ul>
+</div>
+
+<div class="vv-release" markdown="1">
+
+<h3 id="phase-7-updates-for-users">Phase 7: Updates for Users</h3>
+<p><em>Mar 31, 2025</em></p>
+<ul>
+<li>New Features:
+<ul>
+<li>GPX file import now supports both waypoints and tracks (1.9.1).</li>
+<li>Customization options for callout distance and close-by thresholds
+(1.9.0, 1.8.9).</li>
+<li>Super category options for automatic driving callouts (1.8.8).</li>
+<li>Option to disable enter/exit sound effects (1.8.7).</li>
+<li>Query text history saving (1.8.0).</li>
+</ul></li>
+<li>Language Support:
+<ul>
+<li>Multiple new translations added via machine translation: Hausa,
+Southern Sotho, Swahili, Xhosa, Maltese, Tamil, Sinhala, Nepali, and
+Kyrgyz.</li>
+<li>Updates to translations in Italian (by Simone Dal Maso), German (by
+Sharo), Spanish (by Enrique Varela), and Russian (by Danil
+Kostenkov).</li>
+</ul></li>
+<li>Other Improvements: General stability improvements (1.8.6).</li>
+</ul>
+</div>
+
+<div class="vv-release" markdown="1">
+
+<h3 id="phase-6-core-changes">Phase 6: Core Changes</h3>
+<p><em>Dec 31, 2024</em></p>
+<ul>
+<li>New Features &amp; Enhancements:
+<ul>
+<li>Query text history for future reference.</li>
+<li>Customization options for road name and house number callouts.</li>
+<li>Links to nearby intersections and points of interest (POIs) in the
+Markers tab.</li>
+<li>New settings for controlling callout announcements and managing
+intersection callouts (enqueue/interrupt).</li>
+<li>Simplified monitoring feature for better usability.</li>
+</ul></li>
+<li>New Translations:
+<ul>
+<li>Albanian, Mongolian, Luxembourgish, Slovenian, Zulu, Uzbek,
+Belarusian, Khmer.</li>
+</ul></li>
+<li>Bug Fixes &amp; Performance:
+<ul>
+<li>Fixed freezing issues in certain locations.</li>
+<li>Manually toggling beacon audio effect now disables auto
+unmuting.</li>
+</ul></li>
+<li>Other Improvements:
+<ul>
+<li>New option to read street numbers digit by digit in callouts.</li>
+<li>Various UI adjustments including a change in navigation style from
+"present/dismiss" to "push/pop."</li>
+</ul></li>
+</ul>
+</div>
+
+<div class="vv-release" markdown="1">
+
+<h3 id="phase-5-more-translations">Phase 5: More Translations</h3>
+<p><em>Sep 30, 2024</em></p>
+<ul>
+<li><strong>Dynamic location simulation:</strong> Are you tired of being
+stuck in one place while exploring virtual worlds? The latest update
+introduces dynamic location simulation. By importing GPX files, you can
+now trace your virtual avatar's path along real-world routes, providing
+a more immersive and realistic experience.</li>
+<li><strong>Automatic beacon sounds:</strong> No more missed
+opportunities! With a new setting, your beacon sound effects will
+automatically unmute when you enter their range. Stay tuned in and never
+miss a valuable item or hidden treasure again.</li>
+<li><strong>Road name announcements:</strong> Navigating unfamiliar
+virtual territories just got easier. VoiceVista will now announce road
+names as you encounter them, helping you stay oriented and find your way
+with confidence.</li>
+<li><strong>Location explorer enhancements:</strong> The functionality
+of the location explorer UI expanded. You can now access markers and
+routes directly from the explorer, making it easier to plan your virtual
+adventures.</li>
+<li><strong>Accurate distance measurements:</strong> Rounding for
+distance values in callouts eliminated, ensuring precise and accurate
+information for your virtual travels.</li>
+<li><strong>Expanded language support:</strong> Addition of several new
+languages to VoiceVista: Afrikaans, Armenian, Azerbaijani, Bosnian,
+Estonian, Filipino, Icelandic, Irish, Kazakh, Latvian, and Lithuanian.
+This means even more users can enjoy our virtual world in their native
+tongue.</li>
+</ul>
+</div>
+
+<div class="vv-release" markdown="1">
+
+<h3 id="phase-4-users-feedback">Phase 4: Users' Feedback</h3>
+<p><em>Jun 30, 2024</em></p>
+<ul>
+<li>Organization and Data Management:
+<ul>
+<li>Separates routes and markers for easier management.</li>
+<li>Backs up and restores all your saved data.</li>
+<li>Simplifies adding current location and searched places to
+routes.</li>
+<li>Filters markers for efficient route creation.</li>
+<li>Separates app data from troubleshooting tools for a cleaner
+interface.</li>
+</ul></li>
+<li>Improved User Experience:
+<ul>
+<li>Resets iCloud storage with a single command.</li>
+<li>Allows selecting the closest waypoint to begin navigation.</li>
+<li>Displays intersections nearby for additional actions.</li>
+<li>Puts the app to sleep on iPhone directly from Apple Watch.</li>
+<li>Shows relative directions for places, markers, and
+intersections.</li>
+<li>Sorts places and markers based on distance.</li>
+<li>Streamlines marker editing with a "clear all" button.</li>
+</ul></li>
+<li>Advanced Features and Customization:
+<ul>
+<li>Fixes issues with marker notes and information.</li>
+<li>Tailors automatic voice alerts based on activity (walking, driving,
+etc.).</li>
+<li>Introduces a standalone Apple Watch app for navigation alerts.</li>
+<li>Streamlines exporting, importing, backing up, and restoring
+data.</li>
+<li>Allows customization of location point categories.</li>
+<li>Fixes automatic callouts for specific locations like bus stops.</li>
+<li>Provides options to:
+<ul>
+<li>Control trigger ranges for automatic alerts.</li>
+<li>Adjust next waypoint notification distance.</li>
+<li>Learn how point of interest categories are created.</li>
+<li>Match sound effects to different categories.</li>
+<li>Define turn proximity detection distance.</li>
+</ul></li>
+<li>Offers route calculation with alternatives.</li>
+<li>Allows avoiding tolls and highways during route planning.</li>
+<li>Provides options to disable sound effects.</li>
+<li>Introduces a new "Pedestrian Crossings" category for
+customization.</li>
+</ul></li>
+</ul>
+</div>
+
+<div class="vv-release" markdown="1">
+
+<h3 id="phase-3-high-customization">Phase 3: High Customization</h3>
+<p><em>Mar 31, 2024</em></p>
+<ul>
+<li>Apple Watch support for accessing surrounding callouts and
+controlling beacons without using iPhone.</li>
+<li>Pin markers to the top for quick access to frequently used
+markers.</li>
+<li>Include category information, web links, and telephone numbers for
+Points of Interest.</li>
+<li>Automatically stop the beacon after moving away is detected.</li>
+<li>Virtual Location Explorer allows teleporting between intersections
+and places.</li>
+<li>Call out markers and places ahead, as well as intersections nearby
+and ahead. Exclude unnamed roads from intersections.</li>
+<li>Numerous UI enhancements, such as waking up by pressing the play
+button on the headphone, a mute all button on the home page, double-tap
+to hear GPS information, a quick button to delete the last breadcrumb
+marker, removing marker prefix accessibility label in the Markers tab,
+creating a route directly to a marker or place, and location monitoring
+improvements.</li>
+</ul>
+</div>
+
+<div class="vv-release" markdown="1">
+
+<h3 id="phase-2-more-new-features">Phase 2: More New Features</h3>
+<p><em>Dec 23, 2023</em></p>
+<ul>
+<li>Different speech speed in vehicle and on foot.</li>
+<li>Split on/off for intersection and transportation.</li>
+<li>Overture map data: California 1.4M, Germany 3M, United Kingdom 2.5M,
+Japan 2M.</li>
+<li>OpenStreetMap tram stop data.</li>
+<li>Places offline searching and marker filtering.</li>
+<li>Wizard style UI for turn-by-turn navigation parameters.</li>
+<li>Alert distance setting for each marker individually.</li>
+<li>Degrees direction style.</li>
+<li>Nudge marker location.</li>
+<li>Option to disable beacon sound effect.</li>
+<li>GPS information callouts.</li>
+</ul>
+</div>
+
+<div class="vv-release" markdown="1">
+
+<h3 id="phase-1-new-features-after-resurrection">Phase 1: New Features
+After Resurrection</h3>
+<p><em>Oct 27, 2023</em></p>
+<ul>
+<li>Transitioned the user interface style from Windows Phone to iOS,
+including <a
+href="https://developer.apple.com/design/human-interface-guidelines/tab-bars">avoiding
+the use of a tab bar for providing actions</a>.</li>
+<li>Integrated more place data from Apple Maps to provide users with
+additional location information and options.</li>
+<li>Introduced the ability to manually trigger the "Hear Intersection
+Ahead" command on the first tab or hear about the next intersection
+while in a vehicle.</li>
+<li>Enabled turn-by-turn navigation instructions for a single audio
+beacon or a route with numerous waypoints.</li>
+<li>Implemented street name callouts to help users become familiar with
+the region, even indicating the house number they are located near.</li>
+<li>Expanded the range of methods for creating or importing routes,
+including generating them using a navigation algorithm or importing from
+a GPX file, with the most popular method being the Breadcrumb waypoints
+mode.</li>
+<li>Provided additional methods for creating or importing markers, such
+as pasting them from Apple Maps or importing from a GPX file.</li>
+<li>Introduced the option to add reverse waypoints for a new route or
+append reverse waypoints to make the route circular.</li>
+<li>Implemented adaptive callout frequency for the distance to the
+beacon, similar to a radar, resulting in more frequent callouts when
+nearing the destination.</li>
+<li>Added callouts for the distance and relative direction to points of
+interest or beacons, with the option to use clock relative
+direction.</li>
+<li>Expanded the availability of Siri shortcuts for the most commonly
+used commands, including "Start Route."</li>
+<li>Introduced more assistant commands for quick access to commonly used
+features, such as marking or sharing the current location.</li>
+<li>Published a list of <a href="faq.html">frequently asked
+questions</a> on the website for user convenience.</li>
+</ul>
+</div>
+
+<div class="vv-release" markdown="1">
+
+<h3 id="microsoft-soundscape-resurrection">Microsoft Soundscape
+Resurrection</h3>
+<p><em>Jun 29, 2023</em></p>
+<p>Microsoft discontinued the project <a
+href="https://aka.ms/ossblog">Soundscape</a> and made it <a
+href="https://github.com/microsoft/soundscape">open-source</a>.</p>
+<p>VoiceVista is licensed under <a
+href="https://github.com/microsoft/soundscape/blob/main/LICENSE.txt">the
+MIT License</a> to continue providing the service to blind and vision
+impaired community.</p>
+<p>Map data from <a
+href="https://openstreetmap.org/copyright">OpenStreetMap</a> are
+licensed by <a href="https://opendatacommons.org/licenses/odbl/">Open
+Database License (ODbL)</a>.</p>
+</div>
+
+<hr />
+<h2 id="other-references">Other References</h2>
+<ul>
+<li><a
+href="https://www.microsoft.com/en-us/research/product/soundscape/">Microsoft
+Soundscape</a></li>
+<li><a
+href="https://github.com/soundscape-community/soundscape">Soundscape
+Community</a></li>
+<li><a
+href="https://github.com/soundscapeforeveryone/soundscape">Soundscape
+for Everyone</a></li>
+<li><a
+href="https://github.com/Scottish-Tech-Army/Soundscape">Scottish-Tech-Army
+Soundscape</a></li>
+</ul>
+<hr />
+<div class="vv-footer">
+  <div class="vv-badges">
+    <a href="https://itunes.apple.com/app/id6450388413"><img src="../assets/svg/appstore.svg" alt="Download VoiceVista on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.vvt"><img src="../assets/svg/googleplay.svg" alt="Get VoiceVista on Google Play"></a>
+  </div>
+  <p>
+    <a href="../index.html">Home</a> ·
+    <a href="terms.html">Terms of Service</a> ·
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="licenses.html">Licenses</a> ·
+    <a href="faq.html">FAQ</a> ·
+    <a href="../support.html">Support</a>
+  </p>
+</div>
+</body>
+</html>

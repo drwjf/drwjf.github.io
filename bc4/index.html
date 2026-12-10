@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>index</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<style>
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.bc-hero {
+    text-align: center;
+    padding: 32px 16px 24px;
+    margin: 0 0 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #fff6e5 0%, #f3efe6 100%);
+}
+.bc-hero img.bc-icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.bc-hero h1 {
+    margin: 16px 0 4px;
+    border: none;
+    font-size: 2.2em;
+}
+.bc-tagline {
+    margin: 0 auto 20px;
+    max-width: 560px;
+    font-size: 1.1em;
+    color: #57606a;
+}
+.bc-badges a {
+    display: inline-block;
+    margin: 6px 8px;
+    vertical-align: middle;
+}
+.bc-badges img {
+    height: 48px;
+    width: auto;
+}
+.bc-lang {
+    display: inline-block;
+    margin: 14px 4px 0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fde8c8;
+    color: #7a4a00;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.bc-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 16px 0 28px;
+}
+.bc-card {
+    display: block;
+    padding: 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 14px;
+    color: inherit;
+}
+a.bc-card:hover {
+    border-color: #9a6700;
+    text-decoration: none;
+}
+.bc-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #9a6700;
+}
+.bc-card span {
+    color: #57606a;
+    font-size: 0.92em;
+}
+
+.bc-release {
+    padding: 4px 18px 8px;
+    margin: 0 0 18px;
+    border-left: 4px solid #9a6700;
+    background: #f6f8fa;
+    border-radius: 0 12px 12px 0;
+}
+.bc-release h3 {
+    margin-top: 14px;
+}
+
+.bc-footer {
+    text-align: center;
+    color: #57606a;
+    font-size: 0.92em;
+}
+</style>
+
+<div class="bc-hero">
+  <img class="bc-icon" src="../assets/png/bc4.png" alt="BC4000 app icon">
+  <h1>BC4000</h1>
+  <p class="bc-tagline">Build empires through time: a turn-based 4X strategy game that takes your people from 4000 BC to the Space Age.</p>
+  <div class="bc-badges">
+    <a href="https://itunes.apple.com/app/id1524740429"><img src="../assets/svg/appstore.svg" alt="Download BC4000 on the App Store"></a>
+  </div>
+  <a class="bc-lang" href="civ/cn-index.html">中文介绍</a>
+  <a class="bc-lang" href="https://apps.apple.com/cn/app/id6448767425">中国大陆版</a>
+</div>
+
+<h2 id="three-rulesets-in-one-game">Three Rulesets in One Game</h2>
+<div class="bc-cards">
+  <div class="bc-card"><strong>Fifth Ruleset</strong><span>Grow cities through culture and faith, discover natural wonders, and lead your empire into the modern age.</span></div>
+  <a class="bc-card" href="civ/index.html"><strong>Second Ruleset</strong><span>Classic empire building with a vast technology tree, great wonders, diplomacy and conquest.</span></a>
+  <div class="bc-card"><strong>Colonization Ruleset</strong><span>Sail to the New World, found colonies, trade with Europe and native nations, and fight for independence.</span></div>
+</div>
+
+<h2 id="get-started">Get Started</h2>
+<div class="bc-cards">
+  <a class="bc-card" href="https://www.youtube.com/@bc4000"><strong>Gameplay Videos</strong><span>Watch BC4000 on YouTube.</span></a>
+  <a class="bc-card" href="civ/faq.html"><strong>FAQ</strong><span>Answers to common questions.</span></a>
+  <a class="bc-card" href="resources.html"><strong>Resources</strong><span>Videos, discussions and more.</span></a>
+  <a class="bc-card" href="cn-resources.html"><strong>资源</strong><span>中文资源与讨论。</span></a>
+  <a class="bc-card" href="references/Civilization_II_-_Manual_EN.pdf"><strong>Classic Manual</strong><span>The Civilization II manual, for the Second Ruleset.</span></a>
+</div>
+
+<hr />
+<h2 id="about-bc4000">About BC4000</h2>
+<p><strong>BC4000</strong> is a <strong>turn-based 4X strategy
+game</strong> for iPhone and iPad. Begin in 4000 BC with a settler and
+guide your people from stone tools to the Space Age: explore the world,
+found cities, research technologies, conduct diplomacy, and compete with
+rival civilizations for supremacy.</p>
+<h3 id="core-gameplay">Core Gameplay</h3>
+<ul>
+<li>🏛️ <strong>From Antiquity to AD 2100</strong>: advance through eras,
+from the pre-Bronze Age to the Space Age.</li>
+<li>⚖️ <strong>Deep Strategy</strong>: balance growth, science, culture,
+faith, gold and military power.</li>
+<li>🗺️ <strong>World Exploration</strong>: scout the map, discover
+natural wonders, and plan perfect city sites.</li>
+<li>🤝 <strong>Diplomacy &amp; Trade</strong>: make friends, rivals,
+pacts and mutually beneficial deals.</li>
+<li>🚀 <strong>Victory</strong>: conquer your rivals, or win the Space
+Race to Alpha Centauri.</li>
+</ul>
+<h3 id="ways-to-play">Ways to Play</h3>
+<ul>
+<li>Single-player against AI rivals, fully <strong>offline</strong>,
+with no account required.</li>
+<li>Hot-seat on one device, and <strong>online multiplayer</strong> with
+turn notifications and reminders.</li>
+<li>Map editor, classic and massive Earth maps, scenarios and custom
+tilesets.</li>
+<li>An <strong>Advisor</strong> with gameplay recommendations.</li>
+<li>Full <strong>VoiceOver</strong> support, praised by the <a
+href="https://www.applevis.com/apps/ios/games/bc4000-civilization-model">AppleVis
+community</a>.</li>
+</ul>
+<h3 id="key-details">Key Details</h3>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Category</strong></td>
+<td style="text-align: left;">Strategy games, age rating
+<strong>9+</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Price</strong></td>
+<td style="text-align: left;"><strong>Free</strong>, with in-app
+purchases and subscriptions</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Devices</strong></td>
+<td style="text-align: left;">iPhone and iPad (portrait and landscape),
+iOS 15.0 or later</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Languages</strong></td>
+<td style="text-align: left;">Available in many languages</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>China Mainland</strong></td>
+<td style="text-align: left;"><a
+href="https://apps.apple.com/cn/app/id6448767425">A separate
+version</a></td>
+</tr>
+</tbody>
+</table>
+<p>Inspired by the classic Civilization and Colonization series and by
+<a href="https://www.freeciv.org">Freeciv</a>, BC4000 uses graphics,
+music, maps and text from the public domain or under Creative Commons /
+MPL licenses. Full attributions are on the <a
+href="licenses.html">licenses page</a>.</p>
+<hr />
+<h2 id="community">Community</h2>
+<ul>
+<li><a href="https://discord.com/invite/AbQDHqTCV6">Discussion in
+Discord</a></li>
+<li><a
+href="https://www.applevis.com/apps/ios/games/bc4000-civilization-model">Accessibility
+Discussion @ AppleVis</a></li>
+<li><a href="https://www.youtube.com/@bc4000">Gameplay Videos @
+YouTube</a></li>
+</ul>
+<hr />
+<h2 id="developer-blog">Developer Blog</h2>
+<div class="bc-release" markdown="1">
+
+<h3 id="colonization-and-online-play">Colonization and Online Play</h3>
+<p><em>Oct – Dec 2026 · versions 2.4.0 – 2.4.5</em></p>
+<ul>
+<li>New Rulesets and Features:
+<ul>
+<li>Added the new <strong>Colonization Ruleset</strong> (2.4.2).</li>
+<li>Online games now send turn notifications and reminders (2.4.4).</li>
+<li>New Advisor button on the play screen; the End Turn button now sits
+above the joystick, with the Advisor beside it (2.4.4, 2.4.5).</li>
+<li>Added support for iPhone Duo (2.4.3).</li>
+</ul></li>
+<li>Second Ruleset:
+<ul>
+<li>Smarter AI, and faster loading of new games and large saved games
+(2.4.4, 2.4.5).</li>
+<li>Fixed creating new random maps in the map editor (2.4.1).</li>
+</ul></li>
+<li>Fixes:
+<ul>
+<li>Fixed the interface flow for avoiding city growth and building
+pagodas in the Fifth Ruleset (2.4.2).</li>
+<li>In the Colonization Ruleset, music and sounds follow your volume
+settings (2.4.5).</li>
+<li>Fixed a crash when a unit was promoted during turn processing
+(2.4.0).</li>
+<li>Improved translations and many fixes.</li>
+</ul></li>
+</ul>
+</div>
+
+<div class="bc-release" markdown="1">
+
+<h3 id="the-advisor-and-faster-turns">The Advisor and Faster Turns</h3>
+<p><em>May – Oct 2026 · versions 2.3.0 – 2.3.9</em></p>
+<ul>
+<li>New Features:
+<ul>
+<li>Added an <strong>Advisor</strong> with gameplay recommendations
+(2.3.8).</li>
+<li>Added a city list grouped by nation in the Second Ruleset
+(2.3.8).</li>
+<li>Added support for iPad portrait mode (2.3.2).</li>
+</ul></li>
+<li>Performance and AI:
+<ul>
+<li>Improved turn-processing performance for faster gameplay
+(2.3.5).</li>
+<li>Enhanced AI combat strategy (2.3.5).</li>
+<li>Built with Xcode 26 and the iOS 26 SDK (2.3.1); iOS 15.0 or later is
+now required (2.3.0).</li>
+</ul></li>
+<li>Fixes:
+<ul>
+<li>Fixed an issue when a city was completely destroyed during an attack
+(2.3.7).</li>
+<li>Fixed an issue that could overwrite an existing save when starting a
+new game with the same settings (2.3.3).</li>
+<li>Fixed several crashes when starting a new game or editing a
+map.</li>
+</ul></li>
+</ul>
+</div>
+
+<div class="bc-release" markdown="1">
+
+<h3 id="the-fifth-ruleset">The Fifth Ruleset</h3>
+<p><em>Oct 2025 – Apr 2026 · versions 2.1.7 – 2.2.9</em></p>
+<ul>
+<li>New Features:
+<ul>
+<li>Added the <strong>Fifth Ruleset</strong>, with culture, faith,
+natural wonders and unit promotions.</li>
+<li>Sound effects and a player stats overview (2.1.9).</li>
+<li>Convert production into gold or science (2.1.9).</li>
+<li>Nearby Resources list (2.2.9).</li>
+<li>Refined unit icons for clarity and consistency (2.2.6).</li>
+</ul></li>
+<li>Accessibility: VoiceOver improvements in many updates (2.1.7 –
+2.1.9).</li>
+<li>Fixes:
+<ul>
+<li>Ranged attacks on cities and target-tile calculation for ranged
+units.</li>
+<li>Effects granted by wonders, pillaged tile improvements, and city
+capture.</li>
+<li>Spies from defeated civilizations no longer interfere with
+elections.</li>
+<li>Visual issues with roads and resources.</li>
+</ul></li>
+</ul>
+</div>
+
+<div class="bc-release" markdown="1">
+
+<h3 id="portrait-and-landscape-on-iphone">Portrait and Landscape on
+iPhone</h3>
+<p><em>Apr – Aug 2025 · versions 2.1.2 – 2.1.5</em></p>
+<ul>
+<li>Added portrait mode support for iPhone (2.1.2).</li>
+<li>New option to enable landscape-only mode on iPhone (2.1.5).</li>
+<li>Interface adjustments optimized for iPad (2.1.3).</li>
+<li>Fixed Leonardo's Workshop auto-upgrading units, and crashes when
+editing the map.</li>
+</ul>
+</div>
+
+<div class="bc-release" markdown="1">
+
+<h3 id="sandbox-and-massive-earth-maps">Sandbox and Massive Earth
+Maps</h3>
+<p><em>2024</em></p>
+<ul>
+<li>A new ruleset, <strong>sandbox</strong>, with new advances,
+buildings and units. Try using mechanic units to heal your armored
+units.</li>
+<li><strong>Massive Earth map</strong> (935 × 360) for high-performance
+iPhones and iPads.</li>
+<li>New background music and extra icons.</li>
+<li>Up to 9 battle groups.</li>
+<li>Irrigation and mining are split from cultivation and planting, to
+avoid unexpected terrain transformations.</li>
+<li>Spaceship menu item in Nation Control.</li>
+<li>The map editor gains a query tool for terrain information.</li>
+<li>An alarm sound for VoiceOver users when a unit is adjacent to an
+enemy.</li>
+</ul>
+</div>
+
+<div class="bc-release" markdown="1">
+
+<h3 id="battle-groups-and-dark-theme">Battle Groups and Dark Theme</h3>
+<p><em>2023</em></p>
+<ul>
+<li>Batch commands for battle groups.</li>
+<li>Dark theme.</li>
+<li>Classic Earth maps.</li>
+<li>A separate version for China mainland.</li>
+<li>Subscriptions, giving subscribers unlimited funds.</li>
+</ul>
+</div>
+
+<div class="bc-release" markdown="1">
+
+<h3 id="online-multiplayer">Online Multiplayer</h3>
+<p><em>2022</em></p>
+<ul>
+<li>New rulesets: augmented, alien, aviation and sinology.</li>
+<li>Online multiplayer games and a speedrun race leaderboard.</li>
+<li>Access to the document directory for editing and sharing files.</li>
+<li>More settings to customize your experience.</li>
+<li>Disband a city into settlers.</li>
+<li>Pinch to zoom.</li>
+<li>A graphic technology tree.</li>
+<li>Custom tileset pictures, and a new background music set.</li>
+</ul>
+</div>
+
+<div class="bc-release" markdown="1">
+
+<h3 id="map-editor-and-accessibility">Map Editor and Accessibility</h3>
+<p><em>2021</em></p>
+<ul>
+<li>New ruleset: civ2civ3.</li>
+<li>Rebalanced unit hit points.</li>
+<li>Faster AI processing.</li>
+<li>Enhanced VoiceOver support.</li>
+<li>Edit maps and share them with the community.</li>
+</ul>
+</div>
+
+<div class="bc-release" markdown="1">
+
+<h3 id="the-first-release">The First Release</h3>
+<p><em>2020</em></p>
+<p>An iOS game inspired by Sid Meier's <a
+href="civ/index.html">Civilization II</a> and Freeciv.</p>
+</div>
+
+<hr />
+<div class="bc-footer">
+  <div class="bc-badges">
+    <a href="https://itunes.apple.com/app/id1524740429"><img src="../assets/svg/appstore.svg" alt="Download BC4000 on the App Store"></a>
+  </div>
+  <p>
+    <a href="../index.html">Home</a> ·
+    <a href="terms.html">Terms of Service</a> ·
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="licenses.html">Licenses</a> ·
+    <a href="civ/faq.html">FAQ</a> ·
+    <a href="../support.html">Support</a>
+  </p>
+</div>
+</body>
+</html>
