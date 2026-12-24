@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="description" content="Mapcasts for iOS and Android: explore 50,000+ radio stations by genre, language and location." />
+  <title>Mapcasts: AM FM Radio for iOS and Android</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="canonical" href="https://bc4000.com/mct/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Mapcasts: AM FM Radio",
+    "alternateName": ["Mapcasts", "RGRadio"],
+    "description": "A privacy-focused internet radio app with over 50,000 AM/FM stations worldwide, browsable on an interactive map, for iOS and Android.",
+    "url": "https://bc4000.com/mct/",
+    "image": "https://bc4000.com/assets/png/mct.png",
+    "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Music",
+    "operatingSystem": "iOS 15.0 or later, macOS, watchOS, visionOS, Android 8.0 or later",
+    "installUrl": [
+      "https://itunes.apple.com/app/id1437556716",
+      "https://play.google.com/store/apps/details?id=com.wjf.mct"
+    ],
+    "downloadUrl": [
+      "https://itunes.apple.com/app/id1437556716",
+      "https://play.google.com/store/apps/details?id=com.wjf.mct"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jianfeng Wu",
+      "url": "https://github.com/drwjf"
+    }
+  }
+  </script>
+</head>
+<body>
+<style>
+.mc-card, .mc-badges a { text-decoration: none; }
+
+.mc-hero {
+    text-align: center;
+    padding: 32px 16px 24px;
+    margin: 0 0 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #fff1e6 0%, #eaf4ff 100%);
+}
+.mc-hero img.mc-icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.mc-hero h1 {
+    margin: 16px 0 4px;
+    border: none;
+    font-size: 2.2em;
+}
+.mc-tagline {
+    margin: 0 auto 20px;
+    max-width: 560px;
+    font-size: 1.1em;
+    color: #57606a;
+}
+.mc-badges a {
+    display: inline-block;
+    margin: 6px 8px;
+}
+.mc-badges img {
+    height: 48px;
+    width: auto;
+}
+.mc-platforms {
+    margin: 0 auto 12px;
+    font-weight: 600;
+}
+.mc-news {
+    max-width: 560px;
+    margin: 0 auto 16px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #ddf4e4;
+    color: #1a5d2e;
+}
+.mc-news p {
+    margin: 0;
+}
+.mc-pills {
+    margin-top: 14px;
+}
+.mc-pill {
+    display: inline-block;
+    margin: 4px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #fff4d6;
+    color: #7a5600;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.mc-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 16px 0 28px;
+}
+.mc-card {
+    display: block;
+    padding: 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 14px;
+    color: inherit;
+}
+.mc-card:hover {
+    border-color: #0969da;
+    text-decoration: none;
+}
+.mc-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #0969da;
+}
+.mc-card span {
+    color: #57606a;
+    font-size: 0.92em;
+}
+
+.mc-release {
+    padding: 4px 18px 8px;
+    margin: 0 0 18px;
+    border-left: 4px solid #e8711a;
+    background: #f6f8fa;
+    border-radius: 0 12px 12px 0;
+}
+.mc-release h3 {
+    margin-top: 14px;
+}
+
+.mc-footer {
+    text-align: center;
+    color: #57606a;
+    font-size: 0.92em;
+}
+</style>
+
+<div class="mc-hero">
+  <img class="mc-icon" src="../assets/png/mct.png" alt="Mapcasts app icon">
+  <h1>Mapcasts</h1>
+  <p class="mc-tagline">AM FM Radio: explore over 50,000 radio stations around the world on an interactive map.</p>
+  <p class="mc-platforms">Available on iPhone, iPad, Mac, Apple Watch, Apple Vision and Android.</p>
+  <div class="mc-news" role="note" aria-label="Announcement">
+    <p><strong>Mapcasts is now available on Android!</strong> Free with no ads or in-app purchases, for Android 8.0 or later.</p>
+  </div>
+  <div class="mc-badges">
+    <a href="https://itunes.apple.com/app/id1437556716"><img src="../assets/svg/appstore.svg" alt="Download Mapcasts: AM FM Radio on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.mct"><img src="../assets/svg/googleplay.svg" alt="Get Mapcasts: AM FM Radio for Android on Google Play"></a>
+  </div>
+  <div class="mc-pills">
+    <span class="mc-pill">🔒 No ads</span>
+    <span class="mc-pill">🙈 No registration</span>
+    <span class="mc-pill">🔕 No push notifications</span>
+  </div>
+</div>
+
+<h2 id="get-started">Get Started</h2>
+<div class="mc-cards">
+  <a class="mc-card" href="#whats-new"><strong>What's New</strong><span>Release notes from 2020 to 2026.</span></a>
+  <a class="mc-card" href="privacy.html"><strong>Privacy Policy</strong><span>How Mapcasts protects your privacy.</span></a>
+  <a class="mc-card" href="../support.html"><strong>Support</strong><span>Get help or report a problem.</span></a>
+</div>
+
+<hr />
+<h2 id="about-mapcasts">About Mapcasts</h2>
+<p><strong>Mapcasts: AM FM Radio</strong> (formerly
+<strong>RGRadio</strong>) is a <strong>privacy-focused internet radio
+app</strong> for iOS (iPhone, iPad, Mac, Apple Watch, and Apple Vision)
+and Android. It provides access to over <strong>50,000 AM/FM radio
+stations</strong> worldwide.</p>
+<h3 id="core-features">Core Features</h3>
+<ul>
+<li>🗺️ Browse and listen to global radio stations on an interactive
+<strong>map</strong> or in list views.</li>
+<li>⭐ Favorites, random station selection, station search and
+filtering, and “Hottest” and “Highest” lists.</li>
+<li>🎵 Shows current song titles and album art when available.</li>
+<li>➕ Add your own <strong>custom stations</strong> with a name and
+stream URL.</li>
+<li>🚗 <strong>CarPlay</strong> and <strong>Android Auto</strong>
+support.</li>
+<li>⌚ <strong>Apple Watch</strong> app: browse your saved, recent,
+nearby and top stations on your wrist, and listen on the watch with
+Bluetooth headphones or play on your iPhone.</li>
+<li>⏺️ Record streams for later playback (Premium on iOS, included on
+Android).</li>
+<li>😴 Sleep timer, station blocking, timezone-aware display, and
+more.</li>
+</ul>
+<h3 id="key-details">Key Details</h3>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Store name</strong></td>
+<td style="text-align: left;">Mapcasts: AM FM Radio</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Category</strong></td>
+<td style="text-align: left;">Music</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Platforms</strong></td>
+<td style="text-align: left;">iOS 15.0 or later, also on macOS, watchOS
+and visionOS; Android 8.0 or later</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Age rating</strong></td>
+<td style="text-align: left;"><strong>4+</strong> on the App Store
+(US)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Price on iOS</strong></td>
+<td style="text-align: left;"><strong>Free</strong>, with in-app
+purchases for <strong>Mapcasts Premium</strong> (one-time or
+subscription) and tips; a separate “No Advertisement” version is also
+available</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Price on Android</strong></td>
+<td style="text-align: left;"><strong>Free</strong>, with no ads or
+in-app purchases</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Languages</strong></td>
+<td style="text-align: left;"><strong>English + 32 other
+languages</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Privacy</strong></td>
+<td style="text-align: left;">No ads, no registration, and no push
+notifications; on iOS, also no tracking and no data collection</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Download size</strong></td>
+<td style="text-align: left;"><a
+href="https://itunes.apple.com/app/id1437556716">Check the current size
+on the App Store</a></td>
+</tr>
+</tbody>
+</table>
+<p>Mapcasts is a simple, no-frills, map-centric internet radio player,
+ideal for listening around the globe.</p>
+<hr />
+<h2 id="whats-new">What's New</h2>
+<div class="mc-release" markdown="1">
+
+<h3 id="updates-in-2026">Updates in 2026</h3>
+<ul>
+<li>Mapcasts is now available for Android. <a
+href="https://play.google.com/store/apps/details?id=com.wjf.mct">Get it
+on Google Play</a>.</li>
+<li>Added an Apple Watch app. Browse your saved, recent, nearby and top
+stations on your wrist, listen on the watch with Bluetooth headphones,
+or play on your iPhone.</li>
+<li>Added support for iPhone Duo.</li>
+<li>Added custom stations. You can now add and manage your own stations
+using a name and stream URL.</li>
+<li>Improved CarPlay experience for smoother performance and more
+intuitive controls.</li>
+<li>Added support for iPad portrait mode.</li>
+<li>Built with Xcode 26 and the iOS 26 SDK.</li>
+<li>Added support for customizable appearance themes.</li>
+</ul>
+</div>
+
+<div class="mc-release" markdown="1">
+
+<h3 id="updates-in-2025">Updates in 2025</h3>
+<ul>
+<li>Fixed missing data in the "Hottest" and "Highest" station
+lists.</li>
+<li>Improved station filter functionality.</li>
+<li>Built with Xcode 16.3 and the iOS 18.4 SDK, then Xcode 16.4.</li>
+<li>General stability improvements.</li>
+</ul>
+</div>
+
+<div class="mc-release" markdown="1">
+
+<h3 id="updates-in-2024">Updates in 2024</h3>
+<ul>
+<li>Display station time according to its timezone.</li>
+<li>Sequential scanning mode.</li>
+<li>Streaming URL sharing.</li>
+<li>Station icons in the CarPlay user interface.</li>
+<li>Display station names on the map.</li>
+<li>Underline station names if they are saved as favorites.</li>
+<li>Buffering for later play.</li>
+<li>Fixed reordering saved stations.</li>
+<li>Fixed a crash when VoiceOver is enabled.</li>
+</ul>
+</div>
+
+<div class="mc-release" markdown="1">
+
+<h3 id="updates-in-2023">Updates in 2023</h3>
+<ul>
+<li>Synchronize saved stations across your devices using iCloud.</li>
+<li>733 new stations.</li>
+<li>Renamed the app from RGRadio to Mapcasts.</li>
+<li>Removed broken stations and added new ones, including TV stations,
+for 40,000+ entries.</li>
+<li>Enhanced the search function.</li>
+<li>Lists by hottest (most clicked) and highest (most favorited).</li>
+<li>Added subscriptions, with TV stations for subscribers.</li>
+<li>Changed the player user interface to a full-screen controller.</li>
+<li>Merged the random picker into the main map user interface.</li>
+</ul>
+</div>
+
+<div class="mc-release" markdown="1">
+
+<h3 id="updates-in-2021">Updates in 2021</h3>
+<ul>
+<li>Removed advertisements.</li>
+<li>Reorder saved stations.</li>
+<li>Added a sleep timer.</li>
+</ul>
+</div>
+
+<div class="mc-release" markdown="1">
+
+<h3 id="first-release-in-2020">First Release in 2020</h3>
+<ul>
+<li>20,000+ radio stations with a random picker.</li>
+<li>Apple CarPlay support.</li>
+<li>Adapted to the iOS 13 dark theme.</li>
+</ul>
+</div>
+
+<hr />
+<div class="mc-footer">
+  <div class="mc-badges">
+    <a href="https://itunes.apple.com/app/id1437556716"><img src="../assets/svg/appstore.svg" alt="Download Mapcasts: AM FM Radio on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.mct"><img src="../assets/svg/googleplay.svg" alt="Get Mapcasts: AM FM Radio for Android on Google Play"></a>
+  </div>
+  <p>
+    <a href="../index.html">Home</a> ·
+    <a href="terms.html">Terms of Service</a> ·
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="licenses.html">Licenses</a> ·
+    <a href="../support.html">Support</a>
+  </p>
+</div>
+</body>
+</html>

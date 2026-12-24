@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="description" content="COMath for iOS and Android: a one-on-one math tutor with arithmetic practice, 100,000+ word problems, a step-by-step algebra solver, and number puzzles. Download from the App Store or Google Play." />
+  <title>COMath: Math Practice Puzzles for iOS and Android</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="canonical" href="https://bc4000.com/com/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "COMath: Math Practice Puzzles",
+    "alternateName": ["COMath", "COMath Premium"],
+    "description": "A one-on-one math tutor for iOS and Android with arithmetic practice, word problems, a step-by-step algebra solver and number puzzles.",
+    "url": "https://bc4000.com/com/",
+    "image": "https://bc4000.com/assets/png/com.png",
+    "applicationCategory": "EducationalApplication",
+    "applicationSubCategory": "Math",
+    "operatingSystem": "iOS 15.0 or later, macOS, visionOS, Android 8.0 or later",
+    "installUrl": [
+      "https://itunes.apple.com/app/id1438026503",
+      "https://itunes.apple.com/app/id6752225245",
+      "https://play.google.com/store/apps/details?id=com.wjf.dac"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jianfeng Wu",
+      "url": "https://github.com/drwjf"
+    }
+  }
+  </script>
+</head>
+<body>
+<style>
+.cm-badges a { text-decoration: none; }
+
+.cm-hero {
+    text-align: center;
+    padding: 32px 16px 24px;
+    margin: 0 0 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #e3f4f1 0%, #eef4ff 100%);
+}
+.cm-hero img.cm-icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.cm-hero h1 {
+    margin: 16px 0 4px;
+    border: none;
+    font-size: 2.2em;
+}
+.cm-tagline {
+    margin: 0 auto 20px;
+    max-width: 560px;
+    font-size: 1.1em;
+    color: #57606a;
+}
+.cm-badges a {
+    display: inline-block;
+    margin: 6px 8px;
+}
+.cm-badges img {
+    height: 48px;
+    width: auto;
+}
+.cm-platforms {
+    margin: 0 auto 12px;
+    font-weight: 600;
+}
+.cm-news {
+    max-width: 560px;
+    margin: 0 auto 16px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #ddf4e4;
+    color: #1a5d2e;
+}
+.cm-news p {
+    margin: 0;
+}
+.cm-premium {
+    margin: 10px 0 0;
+    font-size: 0.92em;
+}
+
+.cm-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 16px 0 28px;
+}
+.cm-card {
+    display: block;
+    padding: 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 14px;
+}
+.cm-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #0f766e;
+}
+.cm-card span {
+    color: #57606a;
+    font-size: 0.92em;
+}
+
+.cm-release {
+    padding: 4px 18px 8px;
+    margin: 0 0 18px;
+    border-left: 4px solid #0f766e;
+    background: #f6f8fa;
+    border-radius: 0 12px 12px 0;
+}
+.cm-release h3 {
+    margin-top: 14px;
+}
+
+.cm-footer {
+    text-align: center;
+    color: #57606a;
+    font-size: 0.92em;
+}
+</style>
+
+<div class="cm-hero">
+  <img class="cm-icon" src="../assets/png/com.png" alt="COMath app icon">
+  <h1>COMath</h1>
+  <p class="cm-tagline">Math Practice Puzzles: a one-on-one math tutor that helps build skills and deeper understanding.</p>
+  <p class="cm-platforms">Available on iOS and Android, with Mac and Apple Vision support.</p>
+  <div class="cm-news" role="note" aria-label="Announcement">
+    <p><strong>COMath is now available on Android!</strong> Released on December 21, 2026, for Android 8.0 or later.</p>
+  </div>
+  <div class="cm-badges">
+    <a href="https://itunes.apple.com/app/id1438026503"><img src="../assets/svg/appstore.svg" alt="Download COMath: Math Practice Puzzles on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.dac"><img src="../assets/svg/googleplay.svg" alt="Get COMath: Math Practice Puzzles for Android on Google Play"></a>
+  </div>
+  <p class="cm-premium">Prefer no ads? Get <a href="https://itunes.apple.com/app/id6752225245">COMath Premium on the App Store</a>.</p>
+</div>
+
+<h2 id="practice-solve-and-play">Practice, Solve and Play</h2>
+<div class="cm-cards">
+  <div class="cm-card"><strong>➗ Arithmetic Practice</strong><span>Add, subtract, multiply and divide whole numbers and fractions.</span></div>
+  <div class="cm-card"><strong>📖 Word Problems</strong><span>Over 100,000 problems in arithmetic, algebra and geometry.</span></div>
+  <div class="cm-card"><strong>🧮 Algebra Solver</strong><span>Type your equations and see them solved step by step.</span></div>
+  <div class="cm-card"><strong>🧩 Number Puzzles</strong><span>Sudoku, Calculate 24, classic puzzle books, and more.</span></div>
+</div>
+
+<hr />
+<h2 id="about-comath">About COMath</h2>
+<p><strong>COMath: Math Practice Puzzles</strong> is an
+<strong>educational math practice and brain-training app</strong> for
+iOS (iPhone, iPad, Mac, and Apple Vision) and Android. It combines
+traditional drills, real-world word problems, algebra help and relaxing
+logic puzzles.</p>
+<h3 id="core-features">Core Features</h3>
+<ul>
+<li>➗ <strong>Arithmetic Practice</strong>: addition, subtraction,
+multiplication and division, with whole numbers or fractions and
+adjustable difficulty.</li>
+<li>📖 <strong>Word Problems</strong>: over <strong>100,000
+problems</strong>, most with a worked explanation, organized by grade
+level.</li>
+<li>🧮 <strong>Algebra Solver</strong>: step-by-step equation solving to
+build deeper understanding.</li>
+<li>🧩 <strong>Sudoku and Calculate 24</strong>: Sudoku in six levels
+with notes and hints, and more than 1,200 Calculate 24 puzzles in three
+levels.</li>
+<li>📚 <strong>Classic Puzzle Books</strong>: hundreds of puzzles from
+<em>The Canterbury Puzzles</em>, <em>Amusements in Mathematics</em> and
+<em>The Puzzle King</em>, with solutions.</li>
+<li>🔢 <strong>More Logic Puzzles on Apple devices</strong>: X-Mode and
+Jigsaw Sudoku, Calcudoku, Fillomino, Minesweeper, Loopy, Rectangles,
+Arrow Path, Fifteen sliding tiles, Dominosa, and more. These are not in
+the Android app yet.</li>
+</ul>
+<h3 id="key-details">Key Details</h3>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Store name</strong></td>
+<td style="text-align: left;">COMath: Math Practice Puzzles</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Category</strong></td>
+<td style="text-align: left;">Education</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Platforms</strong></td>
+<td style="text-align: left;">iPhone and iPad with iOS 15.0 or later,
+Mac, and Apple Vision; 64-bit Android devices with Android 8.0 or
+later</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Age rating</strong></td>
+<td style="text-align: left;"><strong>9+</strong> on the App Store (US);
+<strong>Everyone</strong> on Google Play</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Price</strong></td>
+<td style="text-align: left;"><strong>Free</strong> with ads;
+<strong>COMath Premium</strong> on the App Store is ad-free</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Languages</strong></td>
+<td style="text-align: left;"><strong>English + 32 other
+languages</strong>; the word problems and books are in English</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Download size</strong></td>
+<td style="text-align: left;"><a
+href="https://itunes.apple.com/app/id1438026503">Check the current size
+on the App Store</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="download">Download</h3>
+<ul>
+<li><a href="https://itunes.apple.com/app/id1438026503">Download COMath:
+Math Practice Puzzles on the App Store</a></li>
+<li><a href="https://itunes.apple.com/app/id6752225245">Download COMath
+Premium, the ad-free edition, on the App Store</a></li>
+<li><a
+href="https://play.google.com/store/apps/details?id=com.wjf.dac">Get
+COMath: Math Practice Puzzles for Android on Google Play</a></li>
+</ul>
+<hr />
+<h2 id="whats-new">What's New</h2>
+<div class="cm-release" markdown="1">
+
+<h3 id="comath-for-android">COMath for Android</h3>
+<p><em>Dec 21, 2026</em></p>
+<ul>
+<li>COMath is now available for Android. <a
+href="https://play.google.com/store/apps/details?id=com.wjf.dac">Get it
+on Google Play</a>.</li>
+<li>Version 1.4.6, the same version as the iOS app; requires Android 8.0
+or later.</li>
+<li>Includes arithmetic practice, 100,000+ word problems, the algebra
+solver, Sudoku, Calculate 24 and the classic puzzle books.</li>
+</ul>
+</div>
+
+<div class="cm-release" markdown="1">
+
+<h3 id="updates-at-2026">Updates at 2026</h3>
+<ul>
+<li><strong>1.4.6</strong> (Dec 2026):
+<ul>
+<li>Improved translations in all supported languages.</li>
+<li>Sudoku puzzles now always have exactly one solution and are
+generated faster.</li>
+<li>Fixed layout issues in landscape and on iPad, along with other bug
+fixes.</li>
+</ul></li>
+<li><strong>1.4.5</strong> (Oct 2026): Support for iPhone Duo.</li>
+<li><strong>1.4.4</strong> (Oct 2026): Updated translations.</li>
+<li><strong>1.4.3</strong> (Aug 2026): Stability improvements and bug
+fixes.</li>
+<li><strong>1.4.2</strong> (Aug 2026): Support for iPad portrait
+mode.</li>
+<li><strong>1.4.1</strong> (May 2026): Built with Xcode 26 and the iOS
+26 SDK.</li>
+<li><strong>1.4.0</strong> (Apr 2026): Sixteen puzzles.</li>
+<li><strong>1.3.9</strong> (Mar 2026): Single Number puzzles.</li>
+<li><strong>1.3.8</strong> (Jan 2026): Arrow Path puzzles.</li>
+</ul>
+</div>
+
+<div class="cm-release" markdown="1">
+
+<h3 id="updates-at-2025">Updates at 2025</h3>
+<ul>
+<li><strong>1.3.7</strong> (Dec 2025): Rectangles puzzles.</li>
+<li><strong>1.3.6</strong> (Dec 2025): Black Cells puzzles.</li>
+<li><strong>1.3.5</strong> (Dec 2025): Minesweeper puzzles.</li>
+<li><strong>1.3.4</strong> (Dec 2025): Loopy puzzles.</li>
+<li><strong>1.3.3</strong> (Nov 2025): Calcudoku puzzles.</li>
+<li><strong>1.3.2</strong> (Nov 2025): Fillomino puzzles.</li>
+<li><strong>1.3.1</strong> (Nov 2025): Fifteen sliding tiles
+puzzles.</li>
+<li><strong>1.3.0</strong> (Nov 2025): Dominosa solitaire puzzles.</li>
+<li><strong>1.2.9</strong> (Oct 2025): Jigsaw and X-Mode Sudoku
+puzzles.</li>
+<li><strong>1.2.8</strong> (Oct 2025): Refinements to the user interface
+for better usability.</li>
+<li><strong>Sep 2025</strong>: The ad-free <strong>COMath
+Premium</strong> edition on the App Store.</li>
+<li><strong>1.2.7</strong> (May 2025): More difficult fraction addition
+and subtraction exercises.</li>
+</ul>
+</div>
+
+<div class="cm-release" markdown="1">
+
+<h3 id="updates-at-2024">Updates at 2024</h3>
+<ul>
+<li><strong>1.2.6</strong> (Dec 2024): More difficult fraction
+multiplication and division exercises.</li>
+<li><strong>1.2.5</strong> (Apr 2024): Privacy manifests, and a fix for
+a crash after completing all Calculate 24 puzzles.</li>
+<li><strong>1.2.4</strong> (Mar 2024): Support for the dark theme.</li>
+</ul>
+</div>
+
+<div class="cm-release" markdown="1">
+
+<h3 id="updates-at-20202023">Updates at 2020–2023</h3>
+<ul>
+<li><strong>2023</strong>: Reorganized tabs.</li>
+<li><strong>2021</strong>: Fraction arithmetic practice.</li>
+<li><strong>2020</strong>: Sudoku puzzles.</li>
+</ul>
+</div>
+
+<div class="cm-release" markdown="1">
+
+<h3 id="initial-release-at-2019">Initial Release at 2019</h3>
+<ul>
+<li>Arithmetic practice</li>
+<li>Word problems for arithmetic, algebra and geometry</li>
+<li>Algebra equation solver</li>
+<li>Calculate 24 puzzles</li>
+</ul>
+</div>
+
+<hr />
+<div class="cm-footer">
+  <div class="cm-badges">
+    <a href="https://itunes.apple.com/app/id1438026503"><img src="../assets/svg/appstore.svg" alt="Download COMath: Math Practice Puzzles on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.dac"><img src="../assets/svg/googleplay.svg" alt="Get COMath: Math Practice Puzzles for Android on Google Play"></a>
+  </div>
+  <p>
+    <a href="../index.html">Home</a> ·
+    <a href="terms.html">Terms of Service</a> ·
+    <a href="privacy.html">Free Edition Privacy Policy</a> ·
+    <a href="privacy-premium.html">Premium Privacy Policy</a> ·
+    <a href="licenses.html">Licenses</a> ·
+    <a href="../support.html">Support</a>
+  </p>
+</div>
+</body>
+</html>

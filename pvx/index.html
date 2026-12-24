@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="description" content="PVXiangqi for iOS and Android: learn Xiangqi (Chinese Chess) and Banqi with an AI tutor, lessons, puzzles and classical checkmates, and play the AI from Level 1 to Level 10. Download from the App Store or Google Play." />
+  <title>PVXiangqi: Chinese Chess for iOS and Android</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="canonical" href="https://bc4000.com/pvx/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PVXiangqi: Chinese Chess",
+    "alternateName": ["PVXiangqi", "PVXiangqi Premium"],
+    "description": "A Xiangqi (Chinese Chess) tutor with AI hints, lessons on the rules of Xiangqi and Banqi, puzzles and an AI opponent, for iOS and Android.",
+    "url": "https://bc4000.com/pvx/",
+    "image": "https://bc4000.com/assets/png/pvx.png",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "iOS 15.0 or later, macOS, visionOS, Android 8.0 or later",
+    "installUrl": [
+      "https://itunes.apple.com/app/id1476986038",
+      "https://itunes.apple.com/app/id6751218614",
+      "https://play.google.com/store/apps/details?id=com.wjf.pvx"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jianfeng Wu",
+      "url": "https://github.com/drwjf"
+    }
+  }
+  </script>
+</head>
+<body>
+<style>
+.px-badges a { text-decoration: none; }
+
+.px-hero {
+    text-align: center;
+    padding: 32px 16px 24px;
+    margin: 0 0 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #fdeceb 0%, #fdf6e7 100%);
+}
+.px-hero img.px-icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.px-hero h1 {
+    margin: 16px 0 4px;
+    border: none;
+    font-size: 2.2em;
+}
+.px-tagline {
+    margin: 0 auto 20px;
+    max-width: 560px;
+    font-size: 1.1em;
+    color: #57606a;
+}
+.px-badges a {
+    display: inline-block;
+    margin: 6px 8px;
+}
+.px-badges img {
+    height: 48px;
+    width: auto;
+}
+.px-platforms {
+    margin: 0 auto 12px;
+    font-weight: 600;
+}
+.px-news {
+    max-width: 560px;
+    margin: 0 auto 16px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #ddf4e4;
+    color: #1a5d2e;
+}
+.px-news p {
+    margin: 0;
+}
+.px-premium {
+    margin: 10px 0 0;
+    font-size: 0.92em;
+}
+
+.px-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 16px 0 28px;
+}
+.px-card {
+    display: block;
+    padding: 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 14px;
+}
+.px-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #cf222e;
+}
+.px-card span {
+    color: #57606a;
+    font-size: 0.92em;
+}
+
+.px-release {
+    padding: 4px 18px 8px;
+    margin: 0 0 18px;
+    border-left: 4px solid #cf222e;
+    background: #f6f8fa;
+    border-radius: 0 12px 12px 0;
+}
+.px-release h3 {
+    margin-top: 14px;
+}
+
+.px-footer {
+    text-align: center;
+    color: #57606a;
+    font-size: 0.92em;
+}
+</style>
+
+<div class="px-hero">
+  <img class="px-icon" src="../assets/png/pvx.png" alt="PVXiangqi app icon">
+  <h1>PVXiangqi</h1>
+  <p class="px-tagline">Chinese Chess: a Xiangqi tutor and PvP board for learning Chinese chess move by move.</p>
+  <p class="px-platforms">Available on iOS and Android, with Mac and Apple Vision support.</p>
+  <div class="px-news" role="note" aria-label="Announcement">
+    <p><strong>PVXiangqi is now available on Android!</strong> Released on December 21, 2026, for Android 8.0 or later.</p>
+  </div>
+  <div class="px-badges">
+    <a href="https://itunes.apple.com/app/id1476986038"><img src="../assets/svg/appstore.svg" alt="Download PVXiangqi: Chinese Chess on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.pvx"><img src="../assets/svg/googleplay.svg" alt="Get PVXiangqi: Chinese Chess for Android on Google Play"></a>
+  </div>
+  <p class="px-premium">Prefer no ads? Get <a href="https://itunes.apple.com/app/id6751218614">PVXiangqi Premium on the App Store</a>.</p>
+</div>
+
+<h2 id="whats-inside">What's Inside</h2>
+<div class="px-cards">
+  <div class="px-card"><strong>🧑‍🏫 AI Tutor</strong><span>Step-by-step hints for beginners; shake to auto-play the recommended move.</span></div>
+  <div class="px-card"><strong>📖 Learn Xiangqi &amp; Banqi</strong><span>Lessons on the board teach the rules of both games.</span></div>
+  <div class="px-card"><strong>🧩 Puzzles</strong><span>Checkmates and tactics, including classical problems from Shiqing Yaqu (1570).</span></div>
+  <div class="px-card"><strong>🤖 AI Levels 1 to 10</strong><span>From beginner to near world-class; beat the computer to raise it one level.</span></div>
+</div>
+
+<hr />
+<h2 id="about-pvxiangqi">About PVXiangqi</h2>
+<p><strong>PVXiangqi: Chinese Chess</strong> is an <strong>educational
+Xiangqi (Chinese Chess / Cờ Tướng) tutor and playing app</strong> for
+iOS (iPhone, iPad, Mac, and Apple Vision) and Android. It emphasizes
+learning and improving skills with guided AI support.</p>
+<h3 id="core-features">Core Features</h3>
+<ul>
+<li>🤖 Play against <strong>strong AI opponents</strong>, from Level 1
+to Level 10 (beginner to near world-class).</li>
+<li>🧑‍🏫 Built-in <strong>Xiangqi Tutor</strong> offering step-by-step
+hints for beginners, and shake to auto-play recommended moves.</li>
+<li>📖 <strong>Learn Xiangqi &amp; Banqi</strong>: interactive lessons
+on the board teach the rules of both games.</li>
+<li>🧩 <strong>Xiangqi puzzles</strong> that train checkmates and
+tactics, including classical problems from <em>Shiqing Yaqu</em>
+(1570).</li>
+<li>🀄 <strong>Banqi</strong>, the Chinese chess variant played with
+face-down pieces.</li>
+<li>👥 Local <strong>Player vs Player</strong> (hotseat) mode for
+Xiangqi and Banqi.</li>
+<li>🌐 <strong>Online play through Game Center</strong> on Apple
+devices: invite friends or get matched automatically, and climb the
+Online Rating and Online Wins leaderboards.</li>
+<li>💾 Save games, review them move by move in chess notation, and play
+on from any position.</li>
+</ul>
+<h3 id="key-details">Key Details</h3>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Store name</strong></td>
+<td style="text-align: left;">PVXiangqi: Chinese Chess</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Category</strong></td>
+<td style="text-align: left;">Education</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Platforms</strong></td>
+<td style="text-align: left;">iPhone and iPad with iOS 15.0 or later,
+Mac, and Apple Vision; Android phones and tablets with Android 8.0 or
+later</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Age rating</strong></td>
+<td style="text-align: left;"><strong>4+</strong> on the App Store
+(US)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Price</strong></td>
+<td style="text-align: left;"><strong>Free</strong> with ads;
+<strong>PVXiangqi Premium</strong> on the App Store is ad-free</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Languages</strong></td>
+<td style="text-align: left;"><strong>English + 32 other
+languages</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Download size</strong></td>
+<td style="text-align: left;"><a
+href="https://itunes.apple.com/app/id1476986038">Check the current size
+on the App Store</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="download">Download</h3>
+<ul>
+<li><a href="https://itunes.apple.com/app/id1476986038">Download
+PVXiangqi: Chinese Chess on the App Store</a></li>
+<li><a href="https://itunes.apple.com/app/id6751218614">Download
+PVXiangqi Premium, the ad-free edition, on the App Store</a></li>
+<li><a
+href="https://play.google.com/store/apps/details?id=com.wjf.pvx">Get
+PVXiangqi: Chinese Chess for Android on Google Play</a></li>
+</ul>
+<p>PVXiangqi is a clean, focused learning tool ideal for beginners to
+intermediate players wanting to master Chinese Chess with tutor guidance
+and challenging AI.</p>
+<hr />
+<h2 id="whats-new">What's New</h2>
+<div class="px-release" markdown="1">
+
+<h3 id="pvxiangqi-for-android">PVXiangqi for Android</h3>
+<p><em>Dec 21, 2026</em></p>
+<ul>
+<li>PVXiangqi is now available for Android. <a
+href="https://play.google.com/store/apps/details?id=com.wjf.pvx">Get it
+on Google Play</a>.</li>
+<li>Version 1.2.3, the same version as the iOS app; requires Android 8.0
+or later.</li>
+<li>Play offline against the computer from Level 1 to Level 10, with the
+AI tutor's hints.</li>
+<li>Learn Xiangqi &amp; Banqi: the rules in interactive lessons, then
+puzzles and classical checkmates from Shiqing Yaqu.</li>
+<li>Xiangqi and Banqi for two players on one device.</li>
+<li>Save a game, review it move by move, and play on from any
+position.</li>
+</ul>
+</div>
+
+<div class="px-release" markdown="1">
+
+<h3 id="updates-at-2026">Updates at 2026</h3>
+<ul>
+<li><strong>1.2.3</strong> (Dec 2026):
+<ul>
+<li>Learn Xiangqi &amp; Banqi: lessons on the board teach the rules of
+both games.</li>
+<li>Xiangqi puzzles train checkmates and tactics, including classical
+problems from Shiqing Yaqu (1570).</li>
+<li>AI strength now goes from Level 1 to Level 10, and after you beat
+the computer you can raise it one level.</li>
+<li>Play Xiangqi online through Game Center: invite friends or get
+matched automatically, and climb the Online Rating and Online Wins
+leaderboards.</li>
+<li>Interface improvements and bug fixes.</li>
+</ul></li>
+<li><strong>1.2.2</strong> (Oct 2026): Support for iPhone Duo, and minor
+UI adjustments for the Mac release.</li>
+<li><strong>1.2.0</strong> (Aug 2026): Banqi, a Chinese chess variant,
+and improved AI strategy at Master level.</li>
+<li><strong>1.1.8</strong> (May–Jul 2026): Built with Xcode 26 and the
+iOS 26 SDK, and support for iPad portrait mode.</li>
+<li><strong>1.1.7</strong> (Jan 2026): Customizable appearance
+themes.</li>
+</ul>
+</div>
+
+<div class="px-release" markdown="1">
+
+<h3 id="updates-at-20242025">Updates at 2024–2025</h3>
+<ul>
+<li><strong>1.1.6</strong> (Nov 2025): General stability
+improvements.</li>
+<li><strong>1.1.5</strong> (Aug 2025): Refinements to the user interface
+for better usability, and the ad-free <strong>PVXiangqi Premium</strong>
+edition on the App Store.</li>
+<li><strong>1.1.4</strong> (May 2025): New background music.</li>
+<li><strong>1.1.3</strong> (Dec 2024): Fixed an issue with AI level
+selection.</li>
+<li><strong>1.1.2</strong> (Jun 2024): Privacy manifest.</li>
+<li><strong>1.1.1</strong> (Feb 2024): Minor UI enhancements.</li>
+</ul>
+</div>
+
+<div class="px-release" markdown="1">
+
+<h3 id="initial-release-at-2019">Initial Release at 2019</h3>
+<ul>
+<li>An iOS Chinese Chess game</li>
+</ul>
+</div>
+
+<hr />
+<div class="px-footer">
+  <div class="px-badges">
+    <a href="https://itunes.apple.com/app/id1476986038"><img src="../assets/svg/appstore.svg" alt="Download PVXiangqi: Chinese Chess on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.pvx"><img src="../assets/svg/googleplay.svg" alt="Get PVXiangqi: Chinese Chess for Android on Google Play"></a>
+  </div>
+  <p>
+    <a href="../index.html">Home</a> ·
+    <a href="terms.html">Terms of Service</a> ·
+    <a href="privacy.html">Free Edition Privacy Policy</a> ·
+    <a href="privacy-premium.html">Premium Privacy Policy</a> ·
+    <a href="licenses.html">Licenses</a> ·
+    <a href="../support.html">Support</a>
+  </p>
+</div>
+</body>
+</html>

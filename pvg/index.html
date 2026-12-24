@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="description" content="PVGo for iOS and Android: learn Go (Weiqi, Baduk) with an AI tutor, interactive lessons and puzzles, and play the AI, a friend, or online." />
+  <title>PVGo</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<style>
+.pv-badges a { text-decoration: none; }
+
+.pv-hero {
+    text-align: center;
+    padding: 32px 16px 24px;
+    margin: 0 0 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #e6f4ea 0%, #eef3ee 100%);
+}
+.pv-hero img.pv-icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.pv-hero h1 {
+    margin: 16px 0 4px;
+    border: none;
+    font-size: 2.2em;
+}
+.pv-tagline {
+    margin: 0 auto 20px;
+    max-width: 560px;
+    font-size: 1.1em;
+    color: #57606a;
+}
+.pv-badges a {
+    display: inline-block;
+    margin: 6px 8px;
+    vertical-align: middle;
+}
+.pv-badges img {
+    height: 48px;
+    width: auto;
+}
+.pv-premium {
+    margin: 4px 0 0;
+    font-size: 0.95em;
+}
+
+.pv-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 16px 0 28px;
+}
+.pv-card {
+    display: block;
+    padding: 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 14px;
+    color: inherit;
+}
+.pv-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #1a7f37;
+}
+.pv-card span {
+    color: #57606a;
+    font-size: 0.92em;
+}
+
+.pv-release {
+    padding: 4px 18px 8px;
+    margin: 0 0 18px;
+    border-left: 4px solid #1a7f37;
+    background: #f6f8fa;
+    border-radius: 0 12px 12px 0;
+}
+.pv-release h3 {
+    margin-top: 14px;
+}
+
+.pv-footer {
+    text-align: center;
+    color: #57606a;
+    font-size: 0.92em;
+}
+</style>
+
+<div class="pv-hero">
+  <img class="pv-icon" src="../assets/png/pvg.png" alt="PVGo app icon">
+  <h1>PVGo</h1>
+  <p class="pv-tagline">Learn Go with an AI tutor: learn the rules in interactive lessons, solve puzzles, play the AI on 9×9, 13×13 or 19×19 boards, and review every game.</p>
+  <div class="pv-badges">
+    <a href="https://itunes.apple.com/app/id1475583944"><img src="../assets/svg/appstore.svg" alt="Download PVGo on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.pvg"><img src="../assets/svg/googleplay.svg" alt="Get PVGo on Google Play"></a>
+  </div>
+  <p class="pv-premium">Prefer no ads? <a href="https://itunes.apple.com/app/id6749471128">Get the ad-free Premium version on the App Store</a>.</p>
+</div>
+
+<h2 id="learn-as-you-play">Learn as You Play</h2>
+<div class="pv-cards">
+  <div class="pv-card"><strong>Learn the Rules</strong><span>Short interactive lessons, from liberties and capturing to ko, two eyes and territory.</span></div>
+  <div class="pv-card"><strong>Puzzles</strong><span>Capturing and life and death, including classical problems from Gokyo Shumyo.</span></div>
+  <div class="pv-card"><strong>Go Tutor</strong><span>Move-by-move hints, each with a short reason, such as "Captures a stone", and a live score estimate.</span></div>
+  <div class="pv-card"><strong>Game Summary</strong><span>After every game, see the score graph and your best and worst moves, and find better ones.</span></div>
+  <div class="pv-card"><strong>AI Opponent</strong><span>Play 9×9, 13×13 or 19×19 against the AI, from beginner to strong, offline.</span></div>
+  <div class="pv-card"><strong>Online Play</strong><span>Play friends or auto-matched opponents through Game Center on iPhone, iPad, and Mac, earn a rating, and climb the leaderboards.</span></div>
+  <div class="pv-card"><strong>Two Players</strong><span>Play a friend on the same device, and save games to continue later.</span></div>
+</div>
+
+<hr />
+<h2 id="about-pvgo">About PVGo</h2>
+<p><strong>PVGo: Go Baduk Weiqi</strong> helps beginners learn Go step
+by step, and gives stronger players a tough AI opponent for practice and
+review, on iPhone, iPad, Mac, Apple Vision, and Android.</p>
+<h3 id="core-features">Core Features</h3>
+<ul>
+<li>📖 <strong>Learn the Rules</strong> with short interactive lessons,
+from liberties and capturing to ko, two eyes, territory and the end of
+the game.</li>
+<li>🧩 <strong>Puzzles</strong> on capturing and life and death,
+including classical problems from Gokyo Shumyo.</li>
+<li>⚫ Play against the <strong>AI</strong> on <strong>9×9, 13×13 or
+19×19</strong> boards, and choose its color and strength, from beginner
+to strong. 19×19 games use neural-network AI at every level.</li>
+<li>🎓 Built-in <strong>Go Tutor</strong>: move-by-move hints, each with
+a short reason, and automatic hints for the next move.</li>
+<li>📈 Follow the <strong>score estimate</strong> after every move on a
+live graph, and see each side's <strong>territory</strong> on the
+board.</li>
+<li>📊 <strong>Game Summary</strong>: after every game, review your
+graded moves and your best and worst moves, and find better ones.</li>
+<li>🔍 Review 19×19 games with <strong>AI analysis</strong> and detailed
+evaluation scores.</li>
+<li>🌐 <strong>Play online</strong> with friends or auto-matched
+opponents through <strong>Game Center</strong> on iPhone, iPad and Mac,
+earn a rating, and climb the leaderboards.</li>
+<li>🤝 Play a friend on the same device, take back moves, and save your
+games to continue later.</li>
+<li>🎨 Customizable appearance themes, and portrait or landscape on
+iPhone and iPad.</li>
+</ul>
+<h3 id="key-details">Key Details</h3>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>App Store category</strong></td>
+<td style="text-align: left;">Board, age rating <strong>4+</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Price</strong></td>
+<td style="text-align: left;"><strong>Free</strong> with ads; <a
+href="https://itunes.apple.com/app/id6749471128"><strong>PVGo
+Premium</strong></a>, on the App Store, is ad-free</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Apple devices</strong></td>
+<td style="text-align: left;">iOS 15.0 or later, on iPhone, iPad, Mac,
+and Apple Vision</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Android</strong></td>
+<td style="text-align: left;"><a
+href="https://play.google.com/store/apps/details?id=com.wjf.pvg">Available
+on Google Play</a>, Android 8.0 or later</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Languages</strong></td>
+<td style="text-align: left;">English and 32 other languages</td>
+</tr>
+</tbody>
+</table>
+<p>PVGo is a focused learning tool, ideal for beginners and intermediate
+players who want an AI tutor and sparring partner for Go, Weiqi and
+Baduk.</p>
+<hr />
+<h2 id="whats-new">What's New</h2>
+<div class="pv-release" markdown="1">
+
+<h3 id="learn-the-rules-puzzles-and-game-summary">Learn the Rules,
+Puzzles and Game Summary</h3>
+<p><em>2026, version 1.3.5</em></p>
+<ul>
+<li>Learn the Rules: short interactive lessons teach Go step by step,
+from liberties, capturing and ko to two eyes, territory and the end of
+the game.</li>
+<li>Puzzles: practice capturing and life and death, including classical
+problems from Gokyo Shumyo.</li>
+<li>Game Summary: when a game ends, see the score graph, your graded
+moves, and your best and worst moves, and find better moves where you
+went wrong.</li>
+<li>The tutor now explains its hints, such as "Captures a stone".</li>
+<li>Show Territory, in Game Settings, marks each side's territory on the
+board.</li>
+<li>The 19×19 AI levels have been retuned: the lowest levels are now
+beatable for beginners, and the levels climb more evenly in
+strength.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="android">Android</h3>
+<p><em>2026, version 1.3.5</em></p>
+<ul>
+<li>PVGo is now available for Android. <a
+href="https://play.google.com/store/apps/details?id=com.wjf.pvg">Get it
+on Google Play</a>.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="online-games">Online Games</h3>
+<p><em>2026, version 1.3.4</em></p>
+<ul>
+<li>Play Go with friends or auto-matched opponents through Game Center
+on 9×9, 13×13, or 19×19 boards. Take turns at your own pace, earn a
+rating, and climb the leaderboards.</li>
+<li>Save finished online games to My Games and review them with the
+tutor.</li>
+<li>New games use 6.5 komi, which matches the territory scoring the app
+uses. Saved games keep their original komi.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="iphone-duo">iPhone Duo</h3>
+<p><em>2026, version 1.3.3</em></p>
+<ul>
+<li>Support for iPhone Duo.</li>
+<li>Minor UI adjustments on Mac.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="neural-network-ai-on-1919">Neural-Network AI on 19×19</h3>
+<p><em>2026, version 1.3.2</em></p>
+<ul>
+<li>19×19 games now use neural-network AI at every difficulty
+level.</li>
+<li>Fixed a crash that could occur in complex positions.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="score-history-and-tactical-search">Score History and Tactical
+Search</h3>
+<p><em>2026, versions 1.3.0 and 1.3.1</em></p>
+<ul>
+<li>An estimated score history chart.</li>
+<li>Tactical search settings.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="automatic-hints">Automatic Hints</h3>
+<p><em>2026, version 1.2.9</em></p>
+<ul>
+<li>Automatic hints for the next move.</li>
+<li>Improved board analysis using a neural network.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="score-estimates-in-hints">Score Estimates in Hints</h3>
+<p><em>2026, versions 1.2.7 and 1.2.8</em></p>
+<ul>
+<li>Hints show score estimates on every board size.</li>
+<li>Fixed a layout issue on iPhone.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="ipad-portrait-mode">iPad Portrait Mode</h3>
+<p><em>2026, version 1.2.6</em></p>
+<ul>
+<li>Support for iPad portrait mode.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="appearance-themes">Appearance Themes</h3>
+<p><em>2026, versions 1.2.3 to 1.2.5</em></p>
+<ul>
+<li>Customizable appearance themes.</li>
+<li>Minor UI improvements, and a build with the iOS 26 SDK.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="landscape-lock-and-mac-refinements">Landscape Lock and Mac
+Refinements</h3>
+<p><em>2025, versions 1.2.1 and 1.2.2</em></p>
+<ul>
+<li>An option to lock the app in landscape mode on iPhone.</li>
+<li>Refinements to the user interface on Mac.</li>
+<li>General stability improvements.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="iphone-portrait-mode">iPhone Portrait Mode</h3>
+<p><em>2025, versions 1.1.8 to 1.2.0</em></p>
+<ul>
+<li>Portrait mode on iPhone.</li>
+<li>A privacy manifest, and a build with the iOS 18.4 SDK.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="remembered-settings">Remembered Settings</h3>
+<p><em>2024</em></p>
+<ul>
+<li>The app keeps your latest AI level and board size.</li>
+<li>Minor UI enhancements.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="katago-analysis">KataGo Analysis</h3>
+<p><em>2023</em></p>
+<ul>
+<li>KataGo for analysis.</li>
+</ul>
+</div>
+
+<div class="pv-release" markdown="1">
+
+<h3 id="the-first-release">The First Release</h3>
+<p><em>2019</em></p>
+<ul>
+<li>An iOS Go game.</li>
+</ul>
+</div>
+
+<hr />
+<div class="pv-footer">
+  <div class="pv-badges">
+    <a href="https://itunes.apple.com/app/id1475583944"><img src="../assets/svg/appstore.svg" alt="Download PVGo on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.pvg"><img src="../assets/svg/googleplay.svg" alt="Get PVGo on Google Play"></a>
+  </div>
+  <p class="pv-premium"><a href="https://itunes.apple.com/app/id6749471128">Ad-free Premium version on the App Store</a></p>
+  <p>
+    <a href="../index.html">Home</a> ·
+    <a href="terms.html">Terms of Service</a> ·
+    <a href="privacy.html">Free Edition Privacy Policy</a> ·
+    <a href="privacy-premium.html">Premium Privacy Policy</a> ·
+    <a href="licenses.html">Licenses</a> ·
+    <a href="../support.html">Support</a>
+  </p>
+</div>
+</body>
+</html>

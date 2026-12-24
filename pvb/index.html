@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="description" content="PVBridge for iOS and Android: practice contract bridge offline with three AI robots, 2/1 Game Force bidding, explained calls, and bidding and card-play hints. Download from the App Store or Google Play." />
+  <title>PVBridge: Contract Bridge for iOS and Android</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="canonical" href="https://bc4000.com/pvb/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PVBridge: Contract Bridge",
+    "alternateName": ["PVBridge", "PVBridge Premium"],
+    "description": "A contract bridge practice app for iOS and Android with three AI robots, 2/1 Game Force bidding, explained calls, and bidding and card-play hints.",
+    "url": "https://bc4000.com/pvb/",
+    "image": "https://bc4000.com/assets/png/pvb.png",
+    "applicationCategory": "GameApplication",
+    "applicationSubCategory": "Card",
+    "operatingSystem": "iOS 15.0 or later, macOS, visionOS, Android 8.0 or later",
+    "installUrl": [
+      "https://itunes.apple.com/app/id1486106407",
+      "https://itunes.apple.com/app/id6748922538",
+      "https://play.google.com/store/apps/details?id=com.wjf.pvb"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jianfeng Wu",
+      "url": "https://github.com/drwjf"
+    }
+  }
+  </script>
+</head>
+<body>
+<style>
+.pb-badges a { text-decoration: none; }
+
+.pb-hero {
+    text-align: center;
+    padding: 32px 16px 24px;
+    margin: 0 0 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #f6eed9 0%, #eef4ff 100%);
+}
+.pb-hero img.pb-icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.pb-hero h1 {
+    margin: 16px 0 4px;
+    border: none;
+    font-size: 2.2em;
+}
+.pb-tagline {
+    margin: 0 auto 20px;
+    max-width: 560px;
+    font-size: 1.1em;
+    color: #57606a;
+}
+.pb-badges a {
+    display: inline-block;
+    margin: 6px 8px;
+}
+.pb-badges img {
+    height: 48px;
+    width: auto;
+}
+.pb-platforms {
+    margin: 0 auto 12px;
+    font-weight: 600;
+}
+.pb-news {
+    max-width: 560px;
+    margin: 0 auto 16px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #ddf4e4;
+    color: #1a5d2e;
+}
+.pb-news p {
+    margin: 0;
+}
+.pb-premium {
+    margin: 10px 0 0;
+    font-size: 0.92em;
+}
+
+.pb-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 16px 0 28px;
+}
+.pb-card {
+    display: block;
+    padding: 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 14px;
+}
+.pb-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #8a5a00;
+}
+.pb-card span {
+    color: #57606a;
+    font-size: 0.92em;
+}
+
+.pb-release {
+    padding: 4px 18px 8px;
+    margin: 0 0 18px;
+    border-left: 4px solid #8a5a00;
+    background: #f6f8fa;
+    border-radius: 0 12px 12px 0;
+}
+.pb-release h3 {
+    margin-top: 14px;
+}
+
+.pb-footer {
+    text-align: center;
+    color: #57606a;
+    font-size: 0.92em;
+}
+</style>
+
+<div class="pb-hero">
+  <img class="pb-icon" src="../assets/png/pvb.png" alt="PVBridge app icon">
+  <h1>PVBridge</h1>
+  <p class="pb-tagline">Contract Bridge: practice bidding and card play with three AI robots, anytime and offline.</p>
+  <p class="pb-platforms">Available on iOS and Android, with Mac and Apple Vision support.</p>
+  <div class="pb-news" role="note" aria-label="Announcement">
+    <p><strong>PVBridge is now available on Android!</strong> Released on December 22, 2026, for Android 8.0 or later.</p>
+  </div>
+  <div class="pb-badges">
+    <a href="https://itunes.apple.com/app/id1486106407"><img src="../assets/svg/appstore.svg" alt="Download PVBridge: Contract Bridge on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.pvb"><img src="../assets/svg/googleplay.svg" alt="Get PVBridge: Contract Bridge for Android on Google Play"></a>
+  </div>
+  <p class="pb-premium">Prefer no ads? Get <a href="https://itunes.apple.com/app/id6748922538">PVBridge Premium on the App Store</a>.</p>
+</div>
+
+<h2 id="bid-play-and-review">Bid, Play and Review</h2>
+<div class="pb-cards">
+  <div class="pb-card"><strong>🗣️ 2/1 Bidding</strong><span>Bid the 2/1 Game Force system, and see what each call means.</span></div>
+  <div class="pb-card"><strong>🃏 Card Play</strong><span>Play the contract with and against robots that use a double-dummy solver.</span></div>
+  <div class="pb-card"><strong>💡 Hints</strong><span>Get a suggested call with its explanation, or the next card to play.</span></div>
+  <div class="pb-card"><strong>🔍 Review</strong><span>Study all four hands, the auction and every trick, then try again.</span></div>
+</div>
+
+<hr />
+<h2 id="about-pvbridge">About PVBridge</h2>
+<p><strong>PVBridge: Contract Bridge</strong> is a <strong>contract
+bridge learning and playing app</strong> for iOS (iPhone, iPad, Mac, and
+Apple Vision) and Android. You play the classic four-player card game
+with a robot partner against two robot opponents.</p>
+<h3 id="core-features">Core Features</h3>
+<ul>
+<li>🗣️ <strong>2/1 Game Force bidding</strong>, with conventions such as
+Stayman, Jacoby transfers and Blackwood. The system rules are readable
+while you bid.</li>
+<li>💬 <strong>Explained calls</strong>: tap any call in the auction to
+see what it means and why it was made.</li>
+<li>💡 <strong>Hints</strong> for bidding and for card play.</li>
+<li>🃏 <strong>Robot card play</strong> powered by a double-dummy solver
+with Alpha-Beta search.</li>
+<li>🔁 <strong>Try again</strong>: bid or play the same deal again, or
+play a contract you choose. Every deal comes with a suggested par
+contract.</li>
+<li>🔍 <strong>Review</strong> the four hands, the auction and every
+trick, and share them.</li>
+<li>💾 <strong>Save deals</strong> and replay them later.</li>
+<li>🌐 <strong>Online matches</strong> through Game Center on iPhone,
+iPad and Mac: both players play the same deals as South, and the scores
+are compared in IMPs. The Android app has no online matches.</li>
+<li>♿ <strong>VoiceOver</strong> reads and plays the cards and calls on
+Apple devices.</li>
+</ul>
+<h3 id="key-details">Key Details</h3>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Store name</strong></td>
+<td style="text-align: left;">PVBridge: Contract Bridge</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Category</strong></td>
+<td style="text-align: left;">Strategy and Card games</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Platforms</strong></td>
+<td style="text-align: left;">iPhone and iPad with iOS 15.0 or later,
+Mac, and Apple Vision; 64-bit Android phones and tablets with Android
+8.0 or later</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Age rating</strong></td>
+<td style="text-align: left;"><strong>4+</strong> on the App Store (US);
+<strong>Everyone</strong> on Google Play</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Price</strong></td>
+<td style="text-align: left;"><strong>Free</strong> with ads;
+<strong>PVBridge Premium</strong> on the App Store is ad-free, with
+unlimited hints</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Languages</strong></td>
+<td style="text-align: left;"><strong>English + 32 other
+languages</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Download size</strong></td>
+<td style="text-align: left;"><a
+href="https://itunes.apple.com/app/id1486106407">Check the current size
+on the App Store</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="download">Download</h3>
+<ul>
+<li><a href="https://itunes.apple.com/app/id1486106407">Download
+PVBridge: Contract Bridge on the App Store</a></li>
+<li><a href="https://itunes.apple.com/app/id6748922538">Download
+PVBridge Premium, the ad-free edition, on the App Store</a></li>
+<li><a
+href="https://play.google.com/store/apps/details?id=com.wjf.pvb">Get
+PVBridge: Contract Bridge for Android on Google Play</a></li>
+</ul>
+<hr />
+<h2 id="whats-new">What's New</h2>
+<div class="pb-release" markdown="1">
+
+<h3 id="pvbridge-for-android">PVBridge for Android</h3>
+<p><em>Dec 22, 2026</em></p>
+<ul>
+<li>PVBridge is now available for Android. <a
+href="https://play.google.com/store/apps/details?id=com.wjf.pvb">Get it
+on Google Play</a>.</li>
+<li>Version 1.2.8, the same version as the iOS app; requires Android 8.0
+or later.</li>
+<li>Bid with the 2/1 Game Force system and play offline with robot
+partners.</li>
+<li>Hints for bidding and card play, with every call explained.</li>
+<li>Review each board, bid or play it again, or choose your own
+contract.</li>
+<li>Save deals and replay them later.</li>
+</ul>
+</div>
+
+<div class="pb-release" markdown="1">
+
+<h3 id="updates-at-2026">Updates at 2026</h3>
+<ul>
+<li><strong>1.2.8</strong> (Dec 2026):
+<ul>
+<li>Online matches: play head-to-head against other players through Game
+Center. Both players play the same deals as South, and the scores are
+compared in IMPs.</li>
+<li>VoiceOver can now read and play the cards and calls.</li>
+<li>Stronger robot bidding: more games and slams are reached.</li>
+<li>Bug fixes and improvements.</li>
+</ul></li>
+<li><strong>1.2.7</strong> (Oct 2026): Support for iPhone Duo.</li>
+<li><strong>1.2.6</strong> (Sep 2026): Improved 2/1 Game Force
+bidding.</li>
+<li><strong>1.2.5</strong> (Aug 2026): Hints to help you choose the next
+card to play.</li>
+<li><strong>1.2.4</strong> (Jul 2026): Support for iPad portrait
+mode.</li>
+<li><strong>1.2.3</strong> (May 2026): Built with Xcode 26 and the iOS
+26 SDK.</li>
+<li><strong>1.2.2</strong> (Jan 2026): Customizable appearance
+themes.</li>
+<li><strong>1.2.1</strong> (Jan 2026): General stability
+improvements.</li>
+</ul>
+</div>
+
+<div class="pb-release" markdown="1">
+
+<h3 id="updates-at-2025">Updates at 2025</h3>
+<ul>
+<li><strong>1.2.0</strong> (Oct 2025): Refinements to the user interface
+for better usability.</li>
+<li><strong>Jul 2025</strong>: The ad-free <strong>PVBridge
+Premium</strong> edition on the App Store.</li>
+<li><strong>1.1.9</strong> (Jun 2025): Built with Xcode 16.3 and the iOS
+18.4 SDK.</li>
+<li><strong>1.1.8</strong> (Jun 2025): Improved dealing algorithm.</li>
+<li><strong>1.1.7</strong> (Jan 2025): Mana for excellent cards.</li>
+</ul>
+</div>
+
+<div class="pb-release" markdown="1">
+
+<h3 id="updates-at-2024">Updates at 2024</h3>
+<ul>
+<li><strong>1.1.6</strong> (May 2024): Privacy manifest.</li>
+<li><strong>1.1.5</strong> (Feb 2024): Updated translations.</li>
+<li><strong>1.1.4</strong> (Feb 2024): Standard American Yellow Card
+rules on their own screen.</li>
+</ul>
+</div>
+
+<div class="pb-release" markdown="1">
+
+<h3 id="update-at-2023">Update at 2023</h3>
+<ul>
+<li>Upgraded AI algorithm.</li>
+</ul>
+</div>
+
+<div class="pb-release" markdown="1">
+
+<h3 id="initial-release-at-2019">Initial Release at 2019</h3>
+<ul>
+<li>A contract bridge app for iOS.</li>
+</ul>
+</div>
+
+<hr />
+<div class="pb-footer">
+  <div class="pb-badges">
+    <a href="https://itunes.apple.com/app/id1486106407"><img src="../assets/svg/appstore.svg" alt="Download PVBridge: Contract Bridge on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.pvb"><img src="../assets/svg/googleplay.svg" alt="Get PVBridge: Contract Bridge for Android on Google Play"></a>
+  </div>
+  <p>
+    <a href="../index.html">Home</a> ·
+    <a href="terms.html">Terms of Service</a> ·
+    <a href="privacy.html">Free Edition Privacy Policy</a> ·
+    <a href="privacy-premium.html">Premium Privacy Policy</a> ·
+    <a href="licenses.html">Licenses</a> ·
+    <a href="../support.html">Support</a>
+  </p>
+</div>
+</body>
+</html>
