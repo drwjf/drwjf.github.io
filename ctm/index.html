@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="description" content="CTMayor for iOS and Android: five simulation games in one app. Build a modern city, govern ancient Rome, run a transport company, manage a hospital, or grow a settlement. Download from the App Store or Google Play." />
+  <title>CTMayor: City Builder Sim for iOS and Android</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="canonical" href="https://bc4000.com/ctm/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CTMayor: City Builder Sim",
+    "alternateName": ["CTMayor", "CTMayor Premium"],
+    "description": "Five simulation games in one app for iOS and Android: a modern city, ancient Rome, a transport company, a hospital and a settlement.",
+    "url": "https://bc4000.com/ctm/",
+    "image": "https://bc4000.com/assets/png/ctm.png",
+    "applicationCategory": "GameApplication",
+    "applicationSubCategory": "Simulation",
+    "operatingSystem": "iOS 15.0 or later, macOS, visionOS, Android 11 or later",
+    "installUrl": [
+      "https://itunes.apple.com/app/id1533354734",
+      "https://itunes.apple.com/app/id6748828234",
+      "https://play.google.com/store/apps/details?id=com.wjf.ctm"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jianfeng Wu",
+      "url": "https://github.com/drwjf"
+    }
+  }
+  </script>
+</head>
+<body>
+<style>
+.ct-badges a { text-decoration: none; }
+
+.ct-hero {
+    text-align: center;
+    padding: 32px 16px 24px;
+    margin: 0 0 24px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #e3f4f1 0%, #eef4ff 100%);
+}
+.ct-hero img.ct-icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.ct-hero h1 {
+    margin: 16px 0 4px;
+    border: none;
+    font-size: 2.2em;
+}
+.ct-tagline {
+    margin: 0 auto 20px;
+    max-width: 560px;
+    font-size: 1.1em;
+    color: #57606a;
+}
+.ct-badges a {
+    display: inline-block;
+    margin: 6px 8px;
+}
+.ct-badges img {
+    height: 48px;
+    width: auto;
+}
+.ct-platforms {
+    margin: 0 auto 12px;
+    font-weight: 600;
+}
+.ct-news {
+    max-width: 560px;
+    margin: 0 auto 16px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #ddf4e4;
+    color: #1a5d2e;
+}
+.ct-news p {
+    margin: 0;
+}
+.ct-premium {
+    margin: 10px 0 0;
+    font-size: 0.92em;
+}
+
+.ct-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 16px 0 28px;
+}
+.ct-card {
+    display: block;
+    padding: 16px;
+    border: 1px solid #d0d7de;
+    border-radius: 14px;
+}
+.ct-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #0f766e;
+}
+.ct-card span {
+    color: #57606a;
+    font-size: 0.92em;
+}
+
+.ct-release {
+    padding: 4px 18px 8px;
+    margin: 0 0 18px;
+    border-left: 4px solid #0f766e;
+    background: #f6f8fa;
+    border-radius: 0 12px 12px 0;
+}
+.ct-release h3 {
+    margin-top: 14px;
+}
+
+.ct-footer {
+    text-align: center;
+    color: #57606a;
+    font-size: 0.92em;
+}
+</style>
+
+<div class="ct-hero">
+  <img class="ct-icon" src="../assets/png/ctm.png" alt="CTMayor app icon">
+  <h1>CTMayor</h1>
+  <p class="ct-tagline">City Builder Sim: five simulation games in one app, from ancient Rome to a modern transport empire.</p>
+  <p class="ct-platforms">Available on iOS and Android, with Mac and Apple Vision support.</p>
+  <div class="ct-news" role="note" aria-label="Announcement">
+    <p><strong>CTMayor is now available on Android!</strong> Released on December 21, 2026, for Android 11 or later.</p>
+  </div>
+  <div class="ct-badges">
+    <a href="https://itunes.apple.com/app/id1533354734"><img src="../assets/svg/appstore.svg" alt="Download CTMayor: City Builder Sim on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.ctm"><img src="../assets/svg/googleplay.svg" alt="Get CTMayor: City Builder Sim for Android on Google Play"></a>
+  </div>
+  <p class="ct-premium">Prefer no ads? Get <a href="https://itunes.apple.com/app/id6748828234">CTMayor Premium on the App Store</a>. In mainland China, get the <a href="https://itunes.apple.com/cn/app/id6447769837">China Mainland version</a>.</p>
+</div>
+
+<h2 id="five-games-in-one">Five Games in One</h2>
+<div class="ct-cards">
+  <div class="ct-card"><strong>🏛️ Ancient Rome</strong><span>Govern a province, meet your citizens' needs, and face disasters, angry gods and invaders.</span></div>
+  <div class="ct-card"><strong>🏙️ Classic City</strong><span>Zone, build and tax a modern city while keeping pollution and the budget in check.</span></div>
+  <div class="ct-card"><strong>🚂 Transport Company</strong><span>Run trucks, buses, trains, aircraft and ships from 1950 to 2050.</span></div>
+  <div class="ct-card"><strong>🏥 Hospital</strong><span>Build rooms, hire staff, and cure patients with comical illnesses.</span></div>
+  <div class="ct-card"><strong>🏘️ Settlement Building</strong><span>Link roads, set up production chains, and outgrow computer rivals.</span></div>
+</div>
+
+<hr />
+<h2 id="about-ctmayor">About CTMayor</h2>
+<p><strong>CTMayor: City Builder Sim</strong> is a <strong>single-player
+simulation game</strong> for iOS (iPhone, iPad, Mac, and Apple Vision)
+and Android. It brings together five modes, inspired by classics such as
+<em>SimCity</em>, <em>Caesar III</em>, <em>Transport Tycoon</em> and
+<em>The Settlers II</em>.</p>
+<h3 id="game-modes">Game Modes</h3>
+<ul>
+<li>🏛️ <strong>Ancient Rome</strong>: rule as a provincial governor of
+the Roman Empire. Plan and grow prosperous cities, satisfy citizens'
+needs, and respond to disasters, divine unrest and hostile forces.</li>
+<li>🏙️ <strong>Classic City</strong>: zone residential, commercial and
+industrial areas, build infrastructure, and collect taxes to expand.
+Balance the economy, quality of life and the environment to prevent
+decline or bankruptcy.</li>
+<li>🚂 <strong>Transport Company</strong>: connect towns and industries
+by road, rail, sea and air, deliver cargo, and reinvest the profits.
+From 1950 to 2050, aim for the highest performance rating.</li>
+<li>🏥 <strong>Hospital</strong>: construct rooms, hire doctors, nurses
+and handymen, and diagnose and cure patients. Research new treatments,
+and cope with epidemics and VIP inspections.</li>
+<li>🏘️ <strong>Settlement Building</strong>: found a settlement and grow
+its economy, from wood and stone to food, tools and weapons. Train
+soldiers, explore by sea, trade, and expand on random, included or
+imported maps, with tutorials to get you started.</li>
+</ul>
+<h3 id="key-features">Key Features</h3>
+<ul>
+<li>🧠 An <strong>Advisor</strong> in Ancient Rome, Classic City and
+Transport Company modes suggests your most useful next steps and carries
+out the one you confirm.</li>
+<li>🛣️ Long-press to build continuous roads, walls, aqueducts, railways
+and power lines.</li>
+<li>🗺️ Map Overview, moving vehicles on the minimap, and vehicle
+refitting in Transport Company mode.</li>
+<li>⏩ Pause and fast-forward, with speeds up to 5× and 10× in Transport
+Company mode.</li>
+<li>🏆 High score leaderboards for Ancient Rome and Transport Company
+modes through Game Center on Apple devices.</li>
+<li>♿ VoiceOver support in some modes on Apple devices.</li>
+</ul>
+<h3 id="key-details">Key Details</h3>
+<table>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Store name</strong></td>
+<td style="text-align: left;">CTMayor: City Builder Sim</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Category</strong></td>
+<td style="text-align: left;">Simulation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Platforms</strong></td>
+<td style="text-align: left;">iPhone and iPad with iOS 15.0 or later,
+Mac, and Apple Vision; 64-bit Android phones and tablets with Android 11
+or later</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Age rating</strong></td>
+<td style="text-align: left;"><strong>4+</strong> on the App Store (US);
+<strong>Everyone</strong> on Google Play</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Price</strong></td>
+<td style="text-align: left;"><strong>Free</strong> with ads, with
+optional in-app purchases on the App Store; <strong>CTMayor
+Premium</strong> on the App Store is ad-free</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Languages</strong></td>
+<td style="text-align: left;"><strong>English + 32 other
+languages</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Download size</strong></td>
+<td style="text-align: left;"><a
+href="https://itunes.apple.com/app/id1533354734">Check the current size
+on the App Store</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="download">Download</h3>
+<ul>
+<li><a href="https://itunes.apple.com/app/id1533354734">Download
+CTMayor: City Builder Sim on the App Store</a></li>
+<li><a href="https://itunes.apple.com/app/id6748828234">Download CTMayor
+Premium, the ad-free edition, on the App Store</a></li>
+<li><a href="https://itunes.apple.com/cn/app/id6447769837">Download the
+China Mainland version on the App Store</a></li>
+<li><a
+href="https://play.google.com/store/apps/details?id=com.wjf.ctm">Get
+CTMayor: City Builder Sim for Android on Google Play</a></li>
+</ul>
+<hr />
+<h2 id="community-and-references">Community and References</h2>
+<ul>
+<li><a href="https://discord.com/invite/AbQDHqTCV6">Discussion in
+Discord</a></li>
+<li><a href="sim.html">Will Wright's SimCity</a></li>
+<li><a href="references/SimCity_1989_Manual_EN.pdf">SimCity 1989
+Manual</a></li>
+<li><a href="references/Caesar_III_Manual_EN.pdf">Caesar III
+Manual</a></li>
+<li><a href="references/Transport_Tycoon_Manual_EN.pdf">Transport Tycoon
+Manual</a></li>
+<li><a href="references/Transport_Tycoon_Deluxe_Manual_EN.pdf">Transport
+Tycoon Deluxe Manual</a></li>
+</ul>
+<hr />
+<h2 id="whats-new">What's New</h2>
+<div class="ct-release" markdown="1">
+
+<h3 id="ctmayor-for-android">CTMayor for Android</h3>
+<p><em>Dec 21, 2026</em></p>
+<ul>
+<li>CTMayor is now available for Android. <a
+href="https://play.google.com/store/apps/details?id=com.wjf.ctm">Get it
+on Google Play</a>.</li>
+<li>Version 1.7.9, the same version as the iOS app; requires Android 11
+or later.</li>
+<li>Five simulations in one app, as on iOS:
+<ul>
+<li>Classic City: zone, build and balance the budget, or take on a
+scenario.</li>
+<li>Ancient Rome: govern a province and keep its citizens and gods
+content.</li>
+<li>Transport Company: run trucks, buses, trains, aircraft and
+ships.</li>
+<li>Hospital: build rooms, hire staff and cure comical illnesses.</li>
+<li>Settlement Building: link roads, set up production and outgrow your
+rivals.</li>
+</ul></li>
+</ul>
+</div>
+
+<div class="ct-release" markdown="1">
+
+<h3 id="updates-at-2026">Updates at 2026</h3>
+<ul>
+<li><strong>1.7.9</strong> (Dec 2026):
+<ul>
+<li>New Advisor in Ancient Rome, Classic City and Transport Company
+modes: see your most useful next steps, then confirm one and the Advisor
+carries it out for you, from homes, roads and power plants to truck, bus
+and rail lines.</li>
+<li>Transport Company mode draws its text in the system font and shows
+dates in your language's order.</li>
+<li>Improved translations, help text and VoiceOver labels in Ancient
+Rome, Classic City and Transport Company modes.</li>
+</ul></li>
+<li><strong>1.7.8</strong> (Nov 2026):
+<ul>
+<li>Defeat All Enemies in the Game menu of Ancient Rome mode: eliminate
+every enemy in the city at once, Caesar's legions included.</li>
+<li>Fixed a crash in Settlement Building mode when a computer rival made
+a diplomacy request.</li>
+</ul></li>
+<li><strong>1.7.7</strong> (Nov 2026):
+<ul>
+<li>New <strong>Settlement Building</strong> mode, an economic strategy
+game on random, included or imported maps, with tutorials.</li>
+<li>The home screen groups the modes into City Building, Management
+&amp; Tycoon, and Economic Strategy.</li>
+</ul></li>
+<li><strong>1.7.6</strong> (Nov 2026): Fixed an issue that prevented
+interacting with storage buildings in Ancient Rome mode.</li>
+<li><strong>1.7.5</strong> (Oct 2026): New <strong>Hospital</strong>
+mode, and support for iPhone Duo.</li>
+<li><strong>1.7.4</strong> (Oct 2026):
+<ul>
+<li>Adjust your city's budget midyear in Classic City mode.</li>
+<li>Scroll to the relevant location when an alert appears in Ancient
+Rome mode.</li>
+<li>Follow a vehicle to watch its route in Transport Company mode.</li>
+</ul></li>
+<li><strong>1.7.3</strong> (Sep 2026): Fixed bridge building in Ancient
+Rome mode.</li>
+<li><strong>1.7.2</strong> (Aug 2026): Fixed a crash that could occur
+when purchasing a new train.</li>
+<li><strong>1.7.1</strong> (Aug 2026): Improved simulation performance
+for a faster, smoother experience.</li>
+<li><strong>1.7.0</strong> (Jul 2026): Support for iPad portrait
+mode.</li>
+<li><strong>1.6.9</strong> (May 2026): Built with Xcode 26 and the iOS
+26 SDK.</li>
+<li><strong>1.6.7</strong> (Apr 2026): Moving vehicles on the
+minimap.</li>
+<li><strong>1.6.6</strong> (Jan 2026): Customizable appearance
+themes.</li>
+</ul>
+</div>
+
+<div class="ct-release" markdown="1">
+
+<h3 id="updates-at-2025">Updates at 2025</h3>
+<ul>
+<li><strong>1.6.5</strong> (Dec 2025): Updated and remodeled visuals for
+city simulation gameplay.</li>
+<li><strong>1.6.4</strong> (Nov 2025): Fixed tree planting in Arctic and
+Tropical landscapes.</li>
+<li><strong>1.6.3</strong> (Nov 2025): Refit vehicles in depots, and
+fixes for orders to go to an industry and for a crash when tapping
+"Return to Fort".</li>
+<li><strong>1.6.2</strong> (Nov 2025): Clearer game instructions, an
+information panel that is easier to read on snowy tiles, and a fix for a
+crash when selling a train outside the depot.</li>
+<li><strong>1.6.1</strong> (Oct 2025):
+<ul>
+<li>Long-press to join and extend existing waypoints and stations.</li>
+<li>Map Overview for quick navigation across the world.</li>
+<li>5× and 10× game speeds for faster play.</li>
+</ul></li>
+<li><strong>1.6.0</strong> (Sep 2025): Refinements to the user interface
+for better usability.</li>
+<li><strong>1.5.9</strong> (Sep 2025): Long-press and tap to build
+continuous segments of roads, walls, aqueducts, railways and power
+lines.</li>
+<li><strong>1.5.8</strong> (Jul 2025): Refinements to the user
+interface, and the ad-free <strong>CTMayor Premium</strong> edition on
+the App Store.</li>
+<li><strong>1.5.7</strong> (Jul 2025): Minor user interface adjustments
+for iPad.</li>
+<li><strong>1.5.6</strong> (Jun 2025): Portrait mode on iPhone.</li>
+<li><strong>1.5.5</strong> (Jun 2025): Updated ground and sprite
+pictures.</li>
+<li><strong>1.5.4</strong> (Jun 2025): VoiceOver support in Classic City
+mode.</li>
+<li><strong>1.5.0–1.5.3</strong> (Apr–May 2025), in Transport Company
+mode: bank loans, customizable pause levels, tool buttons grouped by
+rail, road, air and water, and boosting town ratings.</li>
+<li><strong>1.4.9</strong> (Apr 2025): Fixed the disaster option in
+Classic City mode.</li>
+</ul>
+</div>
+
+<div class="ct-release" markdown="1">
+
+<h3 id="updates-at-2024">Updates at 2024</h3>
+<ul>
+<li><strong>1.4.7–1.4.8</strong> (Dec 2024): High score leaderboards for
+Ancient Rome and Transport Company modes.</li>
+<li><strong>1.4.5–1.4.6</strong> (Dec 2024): Difficulty settings, and
+rewards for filling granaries and warehouses, in Ancient Rome mode.</li>
+<li><strong>1.4.4</strong> (Nov 2024): Move legions to a specified
+location.</li>
+<li><strong>1.4.3</strong> (Nov 2024): Message history in Ancient Rome
+mode, rewards in Transport Company mode, and a fix for a crash when
+creating custom games.</li>
+<li><strong>1.4.1–1.4.2</strong> (Nov 2024): Tappable trade and military
+reports in Ancient Rome mode.</li>
+<li><strong>1.4.0</strong> (Oct 2024): Fixed a font issue in Transport
+Company mode.</li>
+<li><strong>1.3.9</strong> (Oct 2024): Pause and resume, and an updated
+Encyclopedia, in Ancient Rome mode.</li>
+<li><strong>1.3.6–1.3.8</strong> (Oct 2024): Share full city images in
+Classic City, Ancient Rome and Transport Company modes.</li>
+<li><strong>1.3.5</strong> (Sep 2024): Map rotation in Ancient Rome
+mode.</li>
+<li><strong>1.3.4</strong> (Sep 2024): A faster top speed in Classic
+City mode.</li>
+<li><strong>1.3.3</strong> (Sep 2024): Zoom and two more speed levels in
+Ancient Rome mode.</li>
+<li><strong>1.3.2</strong> (Aug 2024): Sound effects in Ancient Rome
+mode, and batch operations in Transport Company mode.</li>
+<li><strong>1.3.1</strong> (Aug 2024): A query tool for information
+about tiles, an encyclopedia in Transport Company mode, and better
+performance in Ancient Rome mode.</li>
+<li><strong>1.3.0</strong> (Aug 2024):
+<ul>
+<li>New <strong>Transport Company</strong> mode, inspired by
+<strong>Transport Tycoon Deluxe</strong> and based on
+<strong>OpenTTD</strong>.</li>
+<li>Time-based gameplay replaces the turn-based system.</li>
+</ul></li>
+<li><strong>1.2.5–1.2.9</strong> (Jan–May 2024): New maps and a button
+for adding funds in Ancient Rome mode, a privacy manifest, and fixes for
+target favor and for road, police and fire rates.</li>
+</ul>
+</div>
+
+<div class="ct-release" markdown="1">
+
+<h3 id="updates-at-20222023">Updates at 2022–2023</h3>
+<ul>
+<li><strong>1.2.4</strong> (Dec 2023): Confirm and relocate a building
+when placing it.</li>
+<li><strong>2022</strong>: New <strong>Ancient Rome</strong> mode,
+inspired by <strong>Caesar III</strong> and based on
+<strong>Caesaria</strong> and <strong>Julius</strong>.</li>
+</ul>
+</div>
+
+<div class="ct-release" markdown="1">
+
+<h3 id="initial-release-at-2020">Initial Release at 2020</h3>
+<ul>
+<li>An iOS game based on <strong>Will Wright's</strong> <a
+href="sim.html">SimCity</a></li>
+</ul>
+</div>
+
+<hr />
+<div class="ct-footer">
+  <div class="ct-badges">
+    <a href="https://itunes.apple.com/app/id1533354734"><img src="../assets/svg/appstore.svg" alt="Download CTMayor: City Builder Sim on the App Store"></a>
+    <a href="https://play.google.com/store/apps/details?id=com.wjf.ctm"><img src="../assets/svg/googleplay.svg" alt="Get CTMayor: City Builder Sim for Android on Google Play"></a>
+  </div>
+  <p>
+    <a href="../index.html">Home</a> ·
+    <a href="terms.html">Terms of Service</a> ·
+    <a href="privacy.html">Free Edition Privacy Policy</a> ·
+    <a href="privacy-premium.html">Premium Privacy Policy</a> ·
+    <a href="licenses.html">Licenses</a> ·
+    <a href="../support.html">Support</a>
+  </p>
+</div>
+</body>
+</html>
